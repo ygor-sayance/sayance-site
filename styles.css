@@ -150,7 +150,7 @@ h3 { font-size: 20px; font-weight: 500; }
 /* petit logo brillant : l'éclat suit le reflet de la carte (--mx) */
 .mini .pastille {
   position: relative; margin-top: auto; margin-bottom: 10px; width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .22);
+  box-shadow: none;
 }
 .mini .pastille img { width: 100%; height: 100%; display: block; }
 .mini .pastille::after {
