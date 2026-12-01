@@ -134,7 +134,8 @@ h3 { font-size: 20px; font-weight: 500; }
   background: linear-gradient(160deg, #262c45 0%, #2c2747 55%, #4a2a52 100%);
   display: grid; place-items: center; align-content: center; gap: 18px;
 }
-.mini .verso img { width: 46%; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .4)); }
+.mini .verso .marque { font-size: 34px; letter-spacing: -.02em; color: #fff; }
+.mini .verso .marque sup { font-size: .5em; color: var(--rose); }
 .mini .verso small { color: var(--doux); font-size: 13px; }
 .mini .holo, .mini .eclat { position: absolute; inset: 0; pointer-events: none; }
 .mini .holo {
@@ -148,8 +149,8 @@ h3 { font-size: 20px; font-weight: 500; }
 .mini .in .serif { font-size: 23px; line-height: 1.12; }
 /* petit logo brillant : l'éclat suit le reflet de la carte (--mx) */
 .mini .pastille {
-  position: relative; margin-top: auto; margin-bottom: 14px; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .25);
+  position: relative; margin-top: auto; margin-bottom: 10px; width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .3), 0 0 0 1px rgba(255, 255, 255, .22);
 }
 .mini .pastille img { width: 100%; height: 100%; display: block; }
 .mini .pastille::after {
@@ -158,8 +159,8 @@ h3 { font-size: 20px; font-weight: 500; }
   background-size: 300% 100%; background-position: calc(100% - var(--mx, 40%)) 0;
 }
 .mini .in small { margin-top: 10px; color: var(--doux); font-size: 13px; }
-.mini .in small .m { font-weight: 500; color: #fff; }
-.mini .in small .fin { font-weight: 300; margin-left: 6px; }
+.mini small .m { font-weight: 500; color: #fff; }
+.mini small .fin { font-weight: 300; margin-left: 6px; }
 .mini .legende { font-size: 14px; color: var(--doux); }
 .mini:hover .legende { color: #fff; }
 
