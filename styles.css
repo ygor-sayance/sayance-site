@@ -72,7 +72,23 @@ h3 { font-size: 20px; font-weight: 500; }
 
 /* en-tête */
 .top { position: sticky; top: 0; z-index: 40; background: rgba(29, 34, 54, .72); backdrop-filter: blur(12px); border-bottom: 1px solid var(--ligne); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
+/* reflet irisé qui glisse sur la barre ; --brille (1 en haut de page, 0 plus bas) règle son intensité */
+.top::before, .top::after { content: ""; position: absolute; pointer-events: none; opacity: var(--brille, 1); transition: opacity .25s linear; }
+.top::before {
+  inset: 0; mix-blend-mode: screen;
+  background:
+    linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, .20) 50%, transparent 58%),
+    linear-gradient(100deg, transparent 5%, rgba(255, 143, 195, .16) 22%, rgba(156, 255, 210, .08) 36%, rgba(143, 211, 255, .14) 50%, rgba(199, 155, 255, .16) 64%, transparent 88%);
+  background-size: 260% 100%, 200% 100%;
+  animation: navbrille 9s ease-in-out infinite alternate;
+}
+.top::after {
+  left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, #ff8fc3, #9cffd2, #8fd3ff, #c79bff, transparent);
+  background-size: 200% 100%; animation: navbrille 9s ease-in-out infinite alternate;
+}
+@keyframes navbrille { from { background-position: 100% 0, 0% 0; } to { background-position: 0% 0, 100% 0; } }
+.top .wrap { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; }
 .logo { font-weight: 700; font-size: 26px; letter-spacing: -.02em; color: var(--rose); text-decoration: none; }
 .logo sup { font-size: .55em; color: #fff; margin-left: 1px; }
 .nav { display: flex; align-items: center; gap: 22px; font-size: 15px; }
@@ -265,6 +281,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; a
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .top::before, .top::after { animation: none; }
   .mini .carte.tourne { animation: none; }
   .chiffre:hover, .bloc:hover, .mission:hover { transform: none; }
   .iris { animation: none; }

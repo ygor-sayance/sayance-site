@@ -37,8 +37,6 @@
     <nav class="nav" aria-label="Navigation principale">
       <a href="#application">Application</a>
       <a href="#accompagnement">Accompagnement</a>
-      <a href="#demarche">Démarche</a>
-      <a href="#pilote">Pilote</a>
       <a class="btn plein" href="https://briqygor.bubbleapps.io/app" target="_blank" rel="noopener">Découvrir l’app</a>
     </nav>
   </div>
@@ -295,6 +293,13 @@
     requestAnimationFrame(suivre);
   };
   requestAnimationFrame(suivre);
+
+  // brillance de la barre de navigation : pleine en haut, elle s'estompe en descendant
+  const barre = document.querySelector('.top');
+  let attente = false;
+  const brille = () => { barre.style.setProperty('--brille', Math.max(0, 1 - scrollY / 520).toFixed(3)); attente = false; };
+  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(brille); } }, { passive: true });
+  brille();
 
   // apparition des sections
   const vus = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); vus.unobserve(e.target); } }), { threshold: .12 });
