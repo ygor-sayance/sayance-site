@@ -129,7 +129,18 @@ h3 { font-size: 20px; font-weight: 500; }
 .mini .in { position: relative; height: 100%; display: flex; flex-direction: column; padding: 22px 20px; }
 .mini .in b { font-size: 38px; line-height: 1; letter-spacing: -.02em; }
 .mini .in b sup { font-size: .5em; color: var(--rose); }
-.mini .in .serif { margin-top: auto; font-size: 23px; line-height: 1.12; }
+.mini .in .serif { font-size: 23px; line-height: 1.12; }
+/* petit logo brillant : l'éclat suit le reflet de la carte (--mx) */
+.mini .pastille {
+  position: relative; margin-top: auto; margin-bottom: 14px; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 255, 255, .25);
+}
+.mini .pastille img { width: 100%; height: 100%; display: block; }
+.mini .pastille::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .75) 48%, rgba(220, 240, 255, .35) 54%, transparent 70%);
+  background-size: 300% 100%; background-position: calc(100% - var(--mx, 40%)) 0;
+}
 .mini .in small { margin-top: 10px; color: var(--doux); font-size: 13px; }
 .mini .in small .m { font-weight: 500; color: #fff; }
 .mini .in small .fin { font-weight: 300; margin-left: 6px; }
