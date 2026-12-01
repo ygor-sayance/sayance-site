@@ -125,13 +125,26 @@ h3 { font-size: 20px; font-weight: 500; }
 .chiffre .src { font-size: 13px; color: var(--doux); }
 .note { margin-top: 26px; color: var(--doux); max-width: 70ch; }
 
-/* verbes (accompagnement, démarche) */
+/* verbes (accompagnement, démarche)
+   --p (0 à 1) suit la position de la ligne dans l'écran : le trait s'allonge au centre, se réduit ailleurs */
 .verbes { margin-top: 34px; display: grid; gap: 0; border-top: 1px solid var(--ligne); }
-.verbe { display: grid; grid-template-columns: minmax(150px, .32fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--ligne); }
-.verbe h3 { font-size: clamp(30px, 3.6vw, 42px); font-weight: 500; color: var(--rose); position: relative; display: inline-block; isolation: isolate; }
-.verbe h3::after { content: ""; position: absolute; left: 14px; right: -10px; bottom: 0; height: 8px; background: #5a55c8; z-index: -1; }
-.verbe p { margin: 0; font-size: 18px; color: #e9e5f2; max-width: 60ch; }
+.verbe { display: grid; grid-template-columns: minmax(150px, .32fr) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--ligne); --p: 0; }
+.verbe h3 {
+  justify-self: start; width: fit-content; position: relative; isolation: isolate;
+  font-size: clamp(30px, 3.6vw, 42px); font-weight: 400; color: var(--rose);
+  transition: font-weight .5s ease, color .5s ease;
+}
+.verbe h3::after {
+  content: ""; position: absolute; left: 12px; bottom: 1px; height: 8px; width: calc(100% + 8px);
+  background: #5a55c8; z-index: -1; border-radius: 1px;
+  transform-origin: left center; transform: scaleX(calc(.12 + .88 * var(--p)));
+}
+.verbe p { margin: 0; font-size: 18px; color: var(--doux); max-width: 60ch; transition: color .5s ease; }
+.verbe p strong { font-weight: 400; color: inherit; transition: font-weight .5s ease, color .5s ease; }
 .verbe .num { font-size: 13px; color: var(--doux); display: block; margin-bottom: 6px; }
+.verbe.actif h3 { font-weight: 600; color: var(--rose-clair); }
+.verbe.actif p { color: #fff; }
+.verbe.actif p strong { font-weight: 700; color: #fff; }
 
 /* application */
 .app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
@@ -172,6 +185,25 @@ h3 { font-size: 20px; font-weight: 500; }
 .signature img { width: 46px; height: 46px; border-radius: 50%; }
 .signature img + img { margin-left: -14px; }
 
+/* survol : léger soulèvement et passage en négatif */
+.chiffre, .bloc, .mission, .citation, .encadre { transition: transform .35s cubic-bezier(.2,.7,.2,1), background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+@media (hover: hover) {
+  .chiffre:hover, .bloc:hover, .mission:hover { transform: translateY(-5px); background: #f4f1f8; color: var(--nuit-2); border-color: #f4f1f8; box-shadow: 0 18px 40px -18px rgba(0,0,0,.6); }
+  .chiffre:hover .n { background: var(--rose); color: #fff; }
+  .chiffre:hover .src, .bloc:hover p, .mission:hover p { color: #4d5270; }
+  .mission:hover .tag { color: var(--rose); }
+  .mission:hover h3, .bloc:hover h3 { font-weight: 600; }
+  .citation:hover, .encadre:hover { background: #f4f1f8; color: var(--nuit-2); border-color: var(--nuit-2); }
+  .citation:hover .signature { color: #4d5270; }
+  .conviction li, .etapes li { transition: color .3s ease; }
+  .conviction li:hover { color: var(--rose-clair); }
+  .etapes li:hover::before { background: #fff; color: var(--rose); }
+  .biais div:hover img { background: var(--rose); border-color: var(--rose); }
+  .biais img { transition: background-color .3s ease, border-color .3s ease; }
+  .mission h3, .bloc h3 { transition: font-weight .35s ease; }
+}
+.lead strong, .question strong { font-weight: 700; color: #fff; }
+
 /* fin */
 .fin { text-align: left; }
 .fin h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 700; max-width: 16ch; }
@@ -196,6 +228,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .chiffre:hover, .bloc:hover, .mission:hover { transform: none; }
   .iris { animation: none; }
   .voir { opacity: 1; transform: none; transition: none; }
 }
