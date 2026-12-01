@@ -92,6 +92,16 @@ h3 { font-size: 20px; font-weight: 500; }
 .saillance b { color: #fff; font-weight: 500; }
 
 /* carte holographique (aperçu dans l'ouverture) */
+@property --mx { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+@property --my { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
+/* légère rotation sur elle-même, avec le reflet qui balaie la carte */
+@keyframes tourne {
+  0%   { transform: rotateX(4deg) rotateY(-8deg);  --mx: 10%; --my: 30%; }
+  35%  { transform: rotateX(6deg) rotateY(-34deg); --mx: 30%; --my: 25%; }
+  70%  { transform: rotateX(2deg) rotateY(14deg);  --mx: 85%; --my: 55%; }
+  100% { transform: rotateX(4deg) rotateY(-8deg);  --mx: 40%; --my: 40%; }
+}
+.mini .carte.tourne { animation: tourne 1.8s cubic-bezier(.3,.6,.2,1) both; }
 .mini { perspective: 1100px; display: grid; justify-items: center; gap: 14px; text-decoration: none; }
 .mini .carte {
   position: relative; width: min(300px, 70vw); aspect-ratio: 63 / 88; border-radius: 18px; overflow: hidden;
@@ -230,6 +240,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .mini .carte.tourne { animation: none; }
   .chiffre:hover, .bloc:hover, .mission:hover { transform: none; }
   .iris { animation: none; }
   .voir { opacity: 1; transform: none; transition: none; }

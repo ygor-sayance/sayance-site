@@ -263,6 +263,15 @@
   });
   mini.addEventListener('pointerleave', () => { carte.style.removeProperty('--rx'); carte.style.removeProperty('--ry'); });
 
+  // la carte tourne légèrement sur elle-même au chargement, puis à chaque retour en haut de page
+  const tourner = () => { carte.classList.remove('tourne'); void carte.offsetWidth; carte.classList.add('tourne'); };
+  carte.addEventListener('animationend', () => carte.classList.remove('tourne'));
+  let sortie = false;
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && e.intersectionRatio > .6) { if (sortie || !carte.dataset.vue) { carte.dataset.vue = 1; setTimeout(tourner, sortie ? 150 : 500); } sortie = false; }
+    else if (!e.isIntersecting) sortie = true;
+  }, { threshold: [0, .6] }).observe(mini);
+
   // traits sous les verbes : ils s'allongent quand la ligne approche du centre de l'écran et se réduisent quand elle s'en éloigne
   const lignes = [...document.querySelectorAll('.verbe')];
   const etat = lignes.map(() => 0);
