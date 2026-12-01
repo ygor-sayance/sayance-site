@@ -96,19 +96,30 @@ h3 { font-size: 20px; font-weight: 500; }
 @property --my { syntax: '<percentage>'; inherits: true; initial-value: 40%; }
 /* légère rotation sur elle-même, avec le reflet qui balaie la carte */
 @keyframes tourne {
-  0%   { transform: rotateX(4deg) rotateY(-8deg);  --mx: 10%; --my: 30%; }
-  35%  { transform: rotateX(6deg) rotateY(-34deg); --mx: 30%; --my: 25%; }
-  70%  { transform: rotateX(2deg) rotateY(14deg);  --mx: 85%; --my: 55%; }
-  100% { transform: rotateX(4deg) rotateY(-8deg);  --mx: 40%; --my: 40%; }
+  0%   { transform: rotateX(4deg) rotateY(-8deg);  --mx: 0%;   --my: 30%; }
+  60%  { transform: rotateX(8deg) rotateY(300deg); --mx: 70%;  --my: 50%; }
+  100% { transform: rotateX(4deg) rotateY(352deg); --mx: 40%;  --my: 40%; }
 }
-.mini .carte.tourne { animation: tourne 1.8s cubic-bezier(.3,.6,.2,1) both; }
+.mini .carte.tourne { animation: tourne 2.2s cubic-bezier(.3,.55,.15,1) both; }
 .mini { perspective: 1100px; display: grid; justify-items: center; gap: 14px; text-decoration: none; }
 .mini .carte {
-  position: relative; width: min(300px, 70vw); aspect-ratio: 63 / 88; border-radius: 18px; overflow: hidden;
-  background: #22263c url(mission/carte_recto.jpg) center / cover;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .16) inset;
+  position: relative; display: block; width: min(300px, 70vw); aspect-ratio: 63 / 88;
+  transform-style: preserve-3d; -webkit-transform-style: preserve-3d;
   transform: rotateX(var(--rx, 4deg)) rotateY(var(--ry, -8deg)); transition: transform .2s ease-out;
 }
+.mini .face {
+  position: absolute; inset: 0; border-radius: 18px; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .16) inset;
+}
+.mini .recto { background: #22263c url(mission/carte_recto.jpg) center / cover; transform: translateZ(1px); }
+.mini .verso {
+  transform: rotateY(180deg) translateZ(1px);
+  background: linear-gradient(160deg, #262c45 0%, #2c2747 55%, #4a2a52 100%);
+  display: grid; place-items: center; align-content: center; gap: 18px;
+}
+.mini .verso img { width: 46%; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .4)); }
+.mini .verso small { color: var(--doux); font-size: 13px; }
 .mini .holo, .mini .eclat { position: absolute; inset: 0; pointer-events: none; }
 .mini .holo {
   background: repeating-linear-gradient(115deg, #ff8fc3 0%, #ffe08f 6%, #9cffd2 12%, #8fd3ff 18%, #c79bff 24%, #ff8fc3 30%);
