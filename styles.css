@@ -110,6 +110,8 @@ h3 { font-size: 20px; font-weight: 500; }
 .mini .in b sup { font-size: .5em; color: var(--rose); }
 .mini .in .serif { margin-top: auto; font-size: 23px; line-height: 1.12; }
 .mini .in small { margin-top: 10px; color: var(--doux); font-size: 13px; }
+.mini .in small .m { font-weight: 500; color: #fff; }
+.mini .in small .fin { font-weight: 300; margin-left: 6px; }
 .mini .legende { font-size: 14px; color: var(--doux); }
 .mini:hover .legende { color: #fff; }
 
