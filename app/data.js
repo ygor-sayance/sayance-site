@@ -98,7 +98,7 @@ window.MISSIONS = [
   {
     id: 'perf-simplif', cats: ['Performance'], titre: 'Identifier un levier de simplification', deck: true,
     resume: 'Je propose une solution pour simplifier un process, un outil ou une réunion chronophage.',
-    duree: '2h', briqs: 150, inscrits: 12, jours: 30, valide: ['Manager direct'],
+    duree: '2h', briqs: 200, inscrits: 12, jours: 30, valide: ['Manager direct'],
     contexte: 'Les équipes passent une part importante de leur temps sur des tâches à faible valeur ajoutée. Les pistes de simplification les plus utiles viennent de celles et ceux qui pratiquent le processus au quotidien.',
     objectifs: ['Repérer un irritant précis', 'Proposer une solution chiffrée en temps gagné'],
     actions: ['Décrire l’irritant en quelques lignes', 'Estimer le temps perdu par semaine', 'Proposer une solution testable', 'Présenter la proposition à votre manager (15 min)'],
@@ -109,7 +109,7 @@ window.MISSIONS = [
   {
     id: 'savoir-transmettre', cats: ['Partage des savoirs'], titre: 'Transmettre une compétence stratégique', deck: true,
     resume: 'Je réalise un tutoriel ou une démonstration sur une pratique métier à forte valeur ajoutée.',
-    duree: '5h', briqs: 350, inscrits: 4, jours: 45, valide: ['Référent métier'],
+    duree: '5h', briqs: 400, inscrits: 4, jours: 45, valide: ['Référent métier'],
     contexte: 'Une partie des savoir-faire clés repose sur quelques personnes. Les départs en retraite et les mobilités internes rendent leur transmission prioritaire.',
     objectifs: ['Formaliser une pratique métier', 'La rendre accessible à un nouvel arrivant'],
     actions: ['Choisir la pratique à transmettre avec votre référent', 'Préparer le tutoriel (vidéo, fiche ou démonstration)', 'Tester le tutoriel avec un collègue', 'Publier le tutoriel dans la base de connaissances'],
@@ -120,7 +120,7 @@ window.MISSIONS = [
   {
     id: 'com-reussite', cats: ['Développement commercial'], titre: 'Partager une réussite client', deck: true,
     resume: 'Je documente une expérience client réussie pour qu’elle puisse être reprise par d’autres équipes.',
-    duree: '3h', briqs: 250, inscrits: 5, jours: 40, valide: ['Direction commerciale'],
+    duree: '3h', briqs: 300, inscrits: 5, jours: 40, valide: ['Direction commerciale'],
     contexte: 'Une réussite client reste souvent connue de la seule équipe qui l’a portée. Documentée, elle sert d’argumentaire aux autres équipes et inspire de nouvelles approches.',
     objectifs: ['Documenter un cas client réussi', 'Rendre l’approche réutilisable par d’autres équipes'],
     actions: ['Choisir le cas et obtenir l’accord du client si besoin', 'Rédiger le cas avec la trame proposée', 'Relire le cas avec votre manager', 'Présenter le cas lors d’une réunion commerciale'],
@@ -142,7 +142,7 @@ window.MISSIONS = [
   {
     id: 'savoir-relier', cats: ['Partage des savoirs'], tag: 'Partage de pratiques', titre: 'Je relie deux équipes', deck: true,
     resume: 'Je documente une pratique qui fonctionne dans mon équipe, mon site ou mon pays, pour qu’une autre entité puisse la reprendre.',
-    duree: '4h', briqs: 250, inscrits: 6, jours: 55, valide: ['Managers des deux équipes'],
+    duree: '4h', briqs: 300, inscrits: 6, jours: 55, valide: ['Managers des deux équipes'],
     contexte: 'Une bonne pratique d’une équipe, d’un site ou d’un pays reste souvent locale. Mettre deux équipes en relation permet de la reprendre sans repartir de zéro.',
     objectifs: ['Documenter une pratique qui fonctionne', 'Organiser sa reprise par une autre entité'],
     actions: ['Décrire la pratique et ses résultats', 'Identifier une équipe intéressée', 'Organiser un échange entre les deux équipes', 'Suivre la mise en place pendant un mois'],

@@ -152,7 +152,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .holo-carte .valeur small { font-size: 17px; font-weight: 400; margin-left: 6px; letter-spacing: 0; }
 .holo-carte .depuis { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.78); }
 .holo-carte .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); }
-.holo-carte .trio b { display: block; font-size: 16px; font-weight: 500; line-height: 1.2; }
+.holo-carte .trio b { display: block; font-size: 16px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+.holo-carte .trio b em { font-style: normal; font-size: 12.5px; font-weight: 400; }
 .holo-carte .trio > span > span { display: block; font-size: 11.5px; font-weight: 300; color: rgba(255,255,255,.75); }
 .bloc.suite { margin-top: 10px; }
 .bloc .ligne-m:first-of-type { padding-top: 4px; }
@@ -242,7 +243,9 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .coche[aria-checked=true] { color: var(--encre); border-color: rgba(79,209,165,.35); }
 .coche[aria-checked=true] .case { background: #4fd1a5; border-color: #4fd1a5; color: var(--nuit); }
 .coche[aria-checked=true] .case svg { opacity: 1; transform: none; }
-.coche[disabled] { cursor: default; opacity: .7; }
+.coche[disabled] { cursor: default; opacity: .8; }
+.coche .statut { font-style: normal; font-size: 11.5px; color: #f7d88f; margin-left: 4px; white-space: nowrap; }
+.coche .statut.ok { color: #94e8cb; }
 .ressources { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
 .ressources li { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
 .ressources svg { width: 16px; height: 16px; color: var(--rose-clair); flex: none; }
@@ -279,6 +282,14 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .vide-txt { color: var(--pale); font-size: 13px; margin: 4px 0; }
 
 /* étapes « comment ça marche » */
+.stats.deux { grid-template-columns: 1fr 1fr; }
+.histo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; height: 130px; align-items: end; padding-top: 6px; border-bottom: 1px solid rgba(255,255,255,.13); background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px); background-size: 100% 25%; }
+.histo .col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.histo .col i { width: 100%; max-width: 14px; border-radius: 4px 4px 0 0; background: var(--rose-clair); }
+.histo .col:hover i { background: #f7a3c6; }
+.histo .col span { position: absolute; bottom: -18px; font-size: 10.5px; color: var(--pale); }
+.histo .col[data-tip]:hover::after { content: attr(data-tip); position: absolute; bottom: 100%; left: 50%; translate: -50% -4px; z-index: 5; padding: 5px 9px; border-radius: 8px; background: var(--encre); color: var(--nuit); font-size: 12px; white-space: nowrap; pointer-events: none; }
+.histo + .unite { margin-top: 24px; }
 .etapes { counter-reset: e; display: grid; gap: 10px; }
 .etape { counter-increment: e; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border-radius: 18px; background: var(--carte); border: 1px solid var(--ligne); }
 .etape::before { content: counter(e); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; background: var(--encre); color: var(--nuit); }
@@ -297,6 +308,10 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .valid-item .faites { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .valid-item .faites li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; color: var(--doux); }
 .valid-item .faites svg { width: 16px; height: 16px; margin-top: 2px; color: #4fd1a5; }
+.valid-item .faites li.pas { color: var(--pale); }
+.valid-item .faites li.pas svg { color: var(--pale); }
+.valid-item .faites em { font-style: normal; font-size: 11.5px; margin-left: 4px; }
+.valid-item .faites .rond { width: 12px; height: 12px; margin: 4px 0 0 2px; border-radius: 50%; border: 1.5px solid var(--pale); }
 .valid-item .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
 .valid-item .actions .btn { padding: 9px 10px; font-size: 13px; line-height: 1.25; }
 .valid-item .actions .ecrire { grid-column: 1 / -1; }
@@ -383,7 +398,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 (() => {
   const M = window.MISSIONS, R = window.REWARDS, CAT = window.CATEGORIES, LEV = window.LEVIERS;
   const parId = (l, id) => l.find(x => x.id === id);
-  const CLE = 'sayance-app-v1';
+  const CLE = 'sayance-app-v2';
 
   /* ---------- icônes ---------- */
   const ico = {
@@ -403,24 +418,24 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const auj = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const etatInitial = () => ({
     role: 'collab', entreprise: '', logo: '', prenom: 'Camille', nom: 'Martin', poste: 'Cheffe de projet, direction des opérations',
-    solde: 710, depuis: '18 sept.',
+    solde: 760, depuis: '18 sept.',
     missions: {
-      'env-rse': { etat: 'validee', date: '18 sept.', faites: [1, 1, 1, 1] },
-      'num-partage': { etat: 'validee', date: '12 oct.', faites: [1, 1, 1, 1] },
-      'savoir-relier': { etat: 'validee', date: '3 nov.', faites: [1, 1, 1, 1] },
+      'env-rse': { etat: 'validee', date: '18 sept.', faites: [3, 3, 3, 3] },
+      'num-partage': { etat: 'validee', date: '12 oct.', faites: [3, 3, 3, 3] },
+      'savoir-relier': { etat: 'validee', date: '3 nov.', faites: [3, 3, 3, 3] },
       'perf-simplif': { etat: 'inscrit', faites: [1, 1, 0, 0] }
     },
     rewards: { 'r-arbres': { mise: 40, date: '5 nov.' } },
     pots: { 'r-mecenat': [120, 5], 'r-arbres': [60, 4], 'r-ecran': [1240, 9], 'r-atelier': [450, 3] },
     journal: [
       { d: '5 nov.', t: 'Contribution, 10 arbres plantés', v: -40 },
-      { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 250 },
+      { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 300 },
       { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 300 },
       { d: '18 sept.', t: 'Mission validée, Je contribue à la définition d’actions clés en matière de RSE', v: 200 }
     ],
     file: [
-      { id: 'q1', qui: 'Karim Diallo', mission: 'num-ambassadeur', date: 'hier' },
-      { id: 'q2', qui: 'Léa Bernard', mission: 'com-talents', date: 'il y a 3 jours' }
+      { id: 'q1', qui: 'Karim Diallo', mission: 'num-ambassadeur', date: 'hier', faites: [2, 2, 0, 0] },
+      { id: 'q2', qui: 'Léa Bernard', mission: 'com-talents', date: 'il y a 3 jours', faites: [2, 2, 2, 2] }
     ]
   });
   let S;
@@ -435,7 +450,16 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   if (q.get('prenom')) S.prenom = q.get('prenom');
   sauver();
 
-  const gagnees = () => Object.entries(S.missions).filter(([, m]) => m.etat === 'validee').reduce((s, [id]) => s + parId(M, id).briqs, 0);
+  // chaque action rapporte une part des briqs de la mission
+  const part = (m, i) => { const n = m.actions.length, b = Math.floor(m.briqs / n); return i === n - 1 ? m.briqs - b * (n - 1) : b; };
+  const somme = (m, f, ok) => f.reduce((t, x, i) => t + (ok(x) ? part(m, i) : 0), 0);
+  const gagnees = () => Object.entries(S.missions).reduce((t, [id, e]) => t + somme(parId(M, id), e.faites, x => x === 3), 0);
+  function majEtat(e) {
+    if (e.faites.every(x => x === 3)) { if (e.etat !== 'validee') e.date = auj(); e.etat = 'validee'; }
+    else e.etat = e.faites.includes(2) ? 'attente' : 'inscrit';
+  }
+  const compte = (f, v) => f.filter(x => x === v).length;
+  const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   const etatM = id => S.missions[id] || null;
   const fmt = n => n.toLocaleString('fr-FR');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -468,12 +492,12 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   }
 
   function onglets(route) {
-    const n = S.file.length + Object.values(S.missions).filter(m => m.etat === 'attente').length;
+    const n = S.file.length + Object.values(S.missions).filter(m => m.faites.includes(2)).length;
     const liens = [
       ['accueil', 'Accueil'], ['missions', 'Missions'], ['rewards', 'Rewards'],
       S.role === 'manager' ? ['manager', 'Valider'] : ['profil', 'Profil']
     ];
-    const groupe = { mission: 'missions', reward: 'rewards', comment: 'accueil' }[route] || route;
+    const groupe = { mission: 'missions', reward: 'rewards', comment: 'accueil', donnees: 'accueil' }[route] || route;
     document.getElementById('onglets').innerHTML = liens.map(([r, t]) =>
       `<a href="#/${r}" class="${groupe === r ? 'actif' : ''}">${ico[r === 'manager' ? 'valider' : r]}${t}${r === 'manager' && n ? `<span class="pastille-notif">${n}</span>` : ''}</a>`).join('');
   }
@@ -518,35 +542,57 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const missionsFiltrees = () => filtreM === 'Toutes' ? M : M.filter(m => m.cats.includes(filtreM));
   const rewardsFiltrees = () => filtreR === 'Tous' ? R : R.filter(r => r.type === filtreR);
 
-  function echelle() {
-    const parType = {};
-    Object.entries(S.missions).filter(([, e]) => e.etat === 'validee').forEach(([id]) => {
-      const m = parId(M, id);
-      m.cats.forEach(c => { parType[c] = parType[c] || { v: 0, n: 0 }; parType[c].v += m.briqs; parType[c].n += 1; });
-    });
-    const rangs = Object.entries(parType).sort((a, b) => b[1].v - a[1].v);
-    if (!rangs.length) return '<p class="vide-txt">Le diagramme se construit au fil des missions validées.</p>';
-    const max = rangs[0][1].v, pas = max <= 600 ? 100 : max <= 1500 ? 250 : 500, haut = Math.ceil(max / pas) * pas, n = haut / pas;
+  function echelle(rangs, unite) {
+    if (!rangs) {
+      const parType = {};
+      Object.entries(S.missions).forEach(([id, e]) => {
+        const m = parId(M, id), v = somme(m, e.faites, x => x === 3); if (!v) return;
+        m.cats.forEach(c => { parType[c] = parType[c] || { v: 0, n: 0 }; parType[c].v += v; parType[c].n += 1; });
+      });
+      rangs = Object.entries(parType);
+    }
+    rangs = [...rangs].sort((a, b) => b[1].v - a[1].v);
+    if (!rangs.length) return '<p class="vide-txt">Le diagramme se construit au fil des actions validées.</p>';
+    const max = rangs[0][1].v, pas = [100, 250, 500, 1000, 2500, 5000, 10000, 25000].find(p => max / p <= 5) || 50000, haut = Math.ceil(max / pas) * pas, n = haut / pas;
     const ticks = Array.from({ length: n + 1 }, (_, i) => i * pas);
+    const court = t => t >= 1000 ? (t / 1000).toLocaleString('fr-FR') + 'k' : t;
     return `<div class="echelle" style="--n:${n}">
-      ${rangs.map(([c, x]) => `<div class="rang" data-tip="${esc(c)}, ${x.n} mission${x.n > 1 ? 's' : ''} validée${x.n > 1 ? 's' : ''}"><span class="nom">${esc(c)}</span><div class="piste"><i style="width:${x.v / haut * 100}%"></i></div><span class="val">${fmt(x.v)}</span></div>`).join('')}
-      <div class="rang axe"><span></span><div class="piste">${ticks.map(t => `<span style="left:${t / haut * 100}%">${t}</span>`).join('')}</div><span></span></div>
-      <div class="unite">Briqs gagnées par type de projet</div></div>`;
+      ${rangs.map(([c, x]) => `<div class="rang" data-tip="${esc(c)}, ${pl(x.n, 'mission')}"><span class="nom">${esc(c)}</span><div class="piste"><i style="width:${x.v / haut * 100}%"></i></div><span class="val">${x.v >= 10000 ? court(x.v) : fmt(x.v)}</span></div>`).join('')}
+      <div class="rang axe"><span></span><div class="piste">${ticks.map(t => `<span style="left:${t / haut * 100}%">${court(t)}</span>`).join('')}</div><span></span></div>
+      <div class="unite">${unite || 'Briqs gagnées par type de projet'}</div></div>`;
+  }
+
+  function resumeM(m, e) {
+    const v = compte(e.faites, 3), a = compte(e.faites, 2), n = m.actions.length;
+    if (a) return `${pl(a, 'action')} en attente de validation`;
+    return v ? `${v} action${v > 1 ? 's' : ''} sur ${n} validée${v > 1 ? 's' : ''}` : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${n}`;
   }
 
   function blocBriqs(details) {
     const inscrites = Object.entries(S.missions).filter(([, e]) => e.etat !== 'validee').map(([id, e]) => [parId(M, id), e]);
-    const aGagner = inscrites.reduce((s, [m]) => s + m.briqs, 0), n = inscrites.length;
+    const aGagner = inscrites.reduce((t, [m, e]) => t + somme(m, e.faites, x => x !== 3), 0), n = inscrites.length;
     const attente = inscrites.filter(([, e]) => e.etat === 'attente').length, cours = n - attente;
     return `<a class="carte-wrap" href="#/profil"><span class="holo-carte" data-holo><span class="holo"></span><span class="eclat"></span><span class="in">
         <span class="haut"><span>Ma participation</span><span class="pastille"><img src="../img/pastille.png" alt=""></span></span>
         <span class="valeur" style="display:block">${fmt(S.solde)}<small>briqs</small></span>
         <span class="depuis">${fmt(gagnees())} briqs gagnées depuis le ${S.depuis || '18 sept.'}</span>
-        <span class="trio"><span><b>${cours}</b><span>${cours === 1 ? 'mission' : 'missions'} en cours</span></span><span><b>${attente}</b><span>${attente === 1 ? 'mission' : 'missions'} à valider</span></span><span><b>+${fmt(aGagner)}</b><span>à remporter</span></span></span>
+        <span class="trio"><span><b>${cours} <em>${cours === 1 ? 'mission' : 'missions'}</em></b><span>en cours</span></span><span><b>${attente} <em>${attente === 1 ? 'mission' : 'missions'}</em></b><span>à valider</span></span><span><b>+${fmt(aGagner)} <em>briqs</em></b><span>à remporter</span></span></span>
       </span></span></a>
-      ${details ? `      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>${e.etat === 'attente' ? 'En attente de validation' : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${m.actions.length}`}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
+      ${details ? `      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${somme(m, e.faites, x => x !== 3)}</span><small>${resumeM(m, e)}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
       <div class="bloc"><h3>Mes contributions par type de projet</h3>${echelle()}</div>` : ''}`;
   }
+
+  const DONNEES = {
+    equipe: { nom: 'Mon équipe', trimestre: [['18', 'collaborateurs actifs sur 24'], ['22', 'missions validées'], ['5 650', 'briqs distribuées']],
+      mois: [2, 3, 4, 3, 5, 4, 2, 1, 6, 7, 8, 7], annee: [['21', 'collaborateurs actifs au moins une fois, sur 24'], ['52', 'missions validées'], ['13 500', 'briqs distribuées'], ['3', 'rewards collectifs déclenchés']],
+      types: [['Numérique', { v: 3200, n: 12 }], ['RH / Management', { v: 2800, n: 9 }], ['Performance', { v: 2400, n: 14 }], ['Partage des savoirs', { v: 2100, n: 8 }], ['Environnement', { v: 1700, n: 6 }], ['Développement commercial', { v: 1300, n: 3 }]] },
+    entreprise: { nom: 'Mon entreprise', trimestre: [['640', 'collaborateurs actifs sur 1 200'], ['287', 'missions validées'], ['74 300', 'briqs distribuées']],
+      mois: [38, 52, 61, 58, 70, 64, 31, 18, 82, 95, 104, 88], annee: [['812', 'collaborateurs actifs au moins une fois, sur 1 200'], ['761', 'missions validées'], ['196 400', 'briqs distribuées'], ['27', 'rewards collectifs déclenchés']],
+      types: [['Numérique', { v: 41200, n: 158 }], ['Environnement', { v: 36800, n: 171 }], ['RH / Management', { v: 33500, n: 104 }], ['Performance', { v: 29900, n: 142 }], ['Innovation', { v: 21700, n: 66 }], ['Partage des savoirs', { v: 18400, n: 61 }], ['RSE et mécénat', { v: 14900, n: 59 }]] }
+  };
+  const blocTrimestre = cle => `<h2 class="sect">${DONNEES[cle].nom} ce trimestre</h2>
+    <div class="stats">${DONNEES[cle].trimestre.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    <a class="bloc-lien" href="#/donnees/${cle}"><b>Explorer les données annuelles</b><span>${cle === 'equipe' ? 'Équipe' : 'Entreprise'}</span></a>`;
 
   /* ---------- écrans ---------- */
   const ecrans = {
@@ -555,6 +601,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       return `<p class="bonjour">Bonjour ${esc(S.prenom)}</p>
         <h1>Je m’engage sur les défis identifiés par mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
         ${blocBriqs(false)}
+        ${blocTrimestre('entreprise')}
         <h2 class="sect">Les missions proposées en ce moment <a href="#/missions">Tout voir</a></h2>
         ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
         <div class="carrousel">${missionsFiltrees().map(carteMission).join('')}</div>
@@ -574,12 +621,13 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     mission(id) {
       const m = parId(M, id); if (!m) return ecrans.missions();
       const e = etatM(id), faites = e ? e.faites : [];
-      const nbFaites = faites.filter(Boolean).length, tout = nbFaites === m.actions.length;
+      const nouv = compte(faites, 1), envoyees = compte(faites, 2), validees = compte(faites, 3);
       let cta;
       if (S.role === 'manager') cta = `<button class="btn large" data-proposer>Proposer à mon équipe</button><p>${m.inscrits} collaborateur${m.inscrits > 1 ? 's' : ''} inscrit${m.inscrits > 1 ? 's' : ''} à cette mission</p>`;
       else if (!e) cta = `<button class="btn large" data-contribuer="${m.id}">Je contribue</button><p>Vous rejoignez ${m.inscrits} collègue${m.inscrits > 1 ? 's' : ''} déjà inscrit${m.inscrits > 1 ? 's' : ''}</p>`;
-      else if (e.etat === 'inscrit') cta = `<button class="btn large" data-envoyer="${m.id}" ${tout ? '' : 'disabled'}>Envoyer pour validation</button><p>${tout ? 'Toutes les actions sont faites' : `${nbFaites} action${nbFaites > 1 ? 's' : ''} sur ${m.actions.length}, cochez-les au fur et à mesure`}</p>`;
-      else if (e.etat === 'attente') cta = `<p>Envoyée le ${e.envoi || auj()}. ${esc(m.valide[0])} va valider votre mission.</p><button class="btn contour large" data-role="manager">Passer en vue manager pour valider</button>`;
+      else if (nouv) cta = `<button class="btn large" data-envoyer="${m.id}">Envoyer ${nouv > 1 ? `ces ${nouv} actions` : 'cette action'} pour validation</button><p>Vous pouvez envoyer vos actions au fur et à mesure</p>`;
+      else if (envoyees) cta = `<p>${pl(envoyees, 'action')} en attente de validation par ${esc(m.valide[0])}</p><button class="btn contour large" data-role="manager">Passer en vue manager pour valider</button>`;
+      else if (e.etat !== 'validee') cta = `<button class="btn large" disabled>Envoyer pour validation</button><p>${validees ? `${validees} action${validees > 1 ? 's' : ''} sur ${m.actions.length} déjà validée${validees > 1 ? 's' : ''}. ` : ''}Cochez les actions réalisées</p>`;
       else cta = `<p>Mission validée le ${e.date}. Vous avez gagné <b>${m.briqs} briqs</b>.</p><a class="btn clair large" href="#/rewards">Utiliser mes briqs</a>`;
 
       return `<div class="fiche"><button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
@@ -596,7 +644,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <div class="bloc"><h3>Le contexte</h3><p>${esc(m.contexte)}</p></div>
         <div class="bloc"><h3>Les objectifs</h3><ol>${m.objectifs.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
         <div class="bloc"><h3>Les actions à compléter pour obtenir les briqs</h3><ul class="coches">${m.actions.map((a, i) =>
-          `<li><button class="coche" role="checkbox" aria-checked="${!!faites[i]}" data-coche="${m.id}:${i}" ${e && e.etat === 'inscrit' ? '' : 'disabled'}><span class="case">${ico.coche}</span><span>${esc(a)}</span></button></li>`).join('')}</ul>
+          `<li><button class="coche" role="checkbox" aria-checked="${!!faites[i]}" data-coche="${m.id}:${i}" ${e && S.role !== 'manager' && faites[i] < 2 ? '' : 'disabled'}><span class="case">${ico.coche}</span><span>${esc(a)}${faites[i] === 2 ? ' <em class="statut">envoyée</em>' : faites[i] === 3 ? ' <em class="statut ok">validée</em>' : ''}</span></button></li>`).join('')}</ul>
           ${!e && S.role !== 'manager' ? '<p class="petit" style="margin-top:10px">Inscrivez-vous pour cocher les actions.</p>' : ''}</div>
         <div class="bloc"><h3>À savoir pour valider la mission</h3><p>${esc(m.savoir)}</p></div>
         <div class="bloc"><h3>Les livrables</h3><p>${esc(m.livrables)}</p></div>
@@ -656,28 +704,38 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     },
 
     manager(depuisAccueil) {
-      const attente = Object.entries(S.missions).filter(([, e]) => e.etat === 'attente').map(([id, e]) => ({ id: 'moi:' + id, qui: `${S.prenom} ${S.nom}`, mission: id, date: e.envoi || auj() }));
+      const attente = Object.entries(S.missions).filter(([, e]) => e.faites.includes(2)).map(([id, e]) => ({ id: 'moi:' + id, qui: `${S.prenom} ${S.nom}`, mission: id, date: e.envoi || auj(), faites: e.faites }));
       const file = [...attente, ...S.file];
       return `<p class="bonjour">Bonjour Claire</p>
-        <h1>${file.length ? `${file.length} mission${file.length > 1 ? 's' : ''} <span class="serif iris">à valider</span>` : 'Toutes les missions <span class="serif iris">sont validées</span>'}</h1>
-        <div class="liste" id="file">${file.map(f => { const m = parId(M, f.mission), prenom = f.qui.split(' ')[0], n = m.actions.length; return `<div class="valid-item" data-item="${f.id}">
-          <div class="qui"><i>${initiales(f.qui)}</i><span><b>${esc(f.qui)}</b> a réussi ${n} action${n > 1 ? 's' : ''} pour la mission</span></div>
+        <h1>${file.length ? `${file.length} demande${file.length > 1 ? 's' : ''} <span class="serif iris">à valider</span>` : 'Tout est <span class="serif iris">validé</span>'}</h1>
+        <div class="liste" id="file">${file.map(f => { const m = parId(M, f.mission), prenom = f.qui.split(' ')[0], n = m.actions.length, k = compte(f.faites, 2), bq = somme(m, f.faites, x => x === 2); return `<div class="valid-item" data-item="${f.id}">
+          <div class="qui"><i>${initiales(f.qui)}</i><span><b>${esc(f.qui)}</b> a réussi ${k === n ? `les ${n} actions` : `${k} action${k > 1 ? 's' : ''} sur ${n}`} pour la mission</span></div>
           <p class="intitule">« ${esc(m.titre)} »</p>
-          <div class="meta"><span>Envoyée ${/^\d/.test(f.date) ? 'le ' + f.date : f.date}</span><span class="bq"><i></i>${m.briqs} bq à valider</span></div>
+          <div class="meta"><span>Envoyée ${/^\d/.test(f.date) ? 'le ' + f.date : f.date}</span><span class="bq"><i></i>${bq} bq à valider</span></div>
           <h4>Les actions</h4>
-          <ul class="faites">${m.actions.map(a => `<li>${ico.coche}<span>${esc(a)}</span></li>`).join('')}</ul>
-          <div class="actions"><button class="btn contour" data-complement="${f.id}">Demander un complément</button><button class="btn" data-valider="${f.id}">Valider</button>
+          <ul class="faites">${m.actions.map((a, i) => f.faites[i] === 2 ? `<li>${ico.coche}<span>${esc(a)}</span></li>` : `<li class="pas">${f.faites[i] === 3 ? ico.coche : '<b class="rond"></b>'}<span>${esc(a)} <em>${f.faites[i] === 3 ? 'déjà validée' : 'à venir'}</em></span></li>`).join('')}</ul>
+          <div class="actions"><button class="btn contour" data-complement="${f.id}">Demander un complément</button><button class="btn" data-valider="${f.id}">Valider ${k === n || k === 1 ? '' : `ces ${k} actions`}</button>
             <button class="btn contour ecrire" data-ecrire="${f.id}">Écrire à ${esc(prenom)}</button></div>
           <div class="message"><textarea aria-label="Message à ${esc(prenom)}">Bonjour ${esc(prenom)}, </textarea><button class="btn clair" data-envoi-msg="${esc(prenom)}">Envoyer</button></div></div>`; }).join('')}</div>
-        <h2 class="sect">Votre équipe ce trimestre</h2>
-        <div class="stats">
-          <div><b>18</b><span>collaborateurs actifs sur 24</span></div>
-          <div><b>${14 + attente.length}</b><span>missions validées</span></div>
-          <div><b>3 950</b><span>briqs distribuées</span></div>
-        </div>
+        ${blocTrimestre('equipe')}
+        ${blocTrimestre('entreprise')}
         <h2 class="sect">Les missions les plus suivies</h2>
         <div class="liste">${[...M].sort((a, b) => b.inscrits - a.inscrits).slice(0, 3).map(carteMission).join('')}</div>
         <p class="petit" style="margin-top:18px">Vue réservée aux managers et aux référents qui valident les missions.</p>`;
+    },
+
+    donnees(cle) {
+      cle = DONNEES[cle] ? cle : 'entreprise'; const d = DONNEES[cle], max = Math.max(...d.mois);
+      const mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+      return `<button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
+        <h1>Données annuelles 2026</h1>
+        <div class="puces">${['equipe', 'entreprise'].map(k => `<a class="puce" href="#/donnees/${k}" aria-pressed="${k === cle}" style="text-decoration:none">${DONNEES[k].nom}</a>`).join('')}</div>
+        <div class="stats deux">${d.annee.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+        <div class="bloc" style="margin-top:12px"><h3>Missions validées par mois</h3>
+          <div class="histo">${d.mois.map((v, i) => `<div class="col" data-tip="${mois[i]} : ${v} mission${v > 1 ? 's' : ''}"><i style="height:${v / max * 100}%"></i><span>${mois[i][0].toUpperCase()}</span></div>`).join('')}</div>
+          <div class="unite petit">Pic en ${['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'][d.mois.indexOf(max)]} avec ${max} missions validées</div></div>
+        <div class="bloc"><h3>Briqs par type de projet</h3>${echelle(d.types, 'Briqs distribuées par type de projet sur l’année')}</div>
+        <p class="petit">Données de démonstration.</p>`;
     },
 
     comment(ancre) {
@@ -713,7 +771,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     if (garderScroll) { vue.querySelectorAll(':scope > *').forEach(n => n.style.animation = 'none'); vue.scrollTop = y; }
     else if (route === 'comment' && arg === 'rewards') requestAnimationFrame(() => document.getElementById('ancre-rewards')?.scrollIntoView());
     else vue.scrollTop = 0;
-    document.title = route === 'accueil' ? 'Sayance, l’application d’engagement' : `Sayance, ${{ missions: 'missions', mission: 'mission', rewards: 'rewards', reward: 'reward', profil: 'profil', manager: 'validation', comment: 'comment ça marche' }[route]}`;
+    document.title = route === 'accueil' ? 'Sayance, l’application d’engagement' : `Sayance, ${{ missions: 'missions', mission: 'mission', rewards: 'rewards', reward: 'reward', profil: 'profil', manager: 'validation', comment: 'comment ça marche', donnees: 'données annuelles' }[route]}`;
   }
   window.addEventListener('hashchange', () => rendre());
 
@@ -730,14 +788,16 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     const carte = el.closest('.valid-item');
     let briqsTxt = '';
     if (itemId.startsWith('moi:')) {
-      const id = itemId.slice(4), m = parId(M, id);
-      S.missions[id] = { ...S.missions[id], etat: 'validee', date: auj() };
-      S.solde += m.briqs;
-      S.journal.unshift({ d: auj(), t: 'Mission validée, ' + m.titre, v: m.briqs });
-      briqsTxt = `${S.prenom} gagne ${m.briqs} briqs`;
+      const id = itemId.slice(4), m = parId(M, id), e = S.missions[id];
+      const gain = somme(m, e.faites, x => x === 2);
+      e.faites = e.faites.map(x => x === 2 ? 3 : x); majEtat(e);
+      S.solde += gain;
+      S.journal.unshift({ d: auj(), t: (e.etat === 'validee' ? 'Mission validée, ' : 'Actions validées, ') + m.titre, v: gain });
+      briqsTxt = `${S.prenom} gagne ${gain} briqs`;
     } else {
-      S.file = S.file.filter(f => f.id !== itemId);
-      briqsTxt = 'Mission validée';
+      const f = S.file.find(x => x.id === itemId);
+      S.file = S.file.filter(x => x.id !== itemId);
+      briqsTxt = `${f.qui.split(' ')[0]} gagne ${somme(parId(M, f.mission), f.faites, x => x === 2)} briqs`;
     }
     sauver();
     envol('✓', el); toast(briqsTxt);
@@ -753,16 +813,17 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     if (d.contribuer) { e.preventDefault(); contribuer(d.contribuer, t); }
     else if (d.coche) {
       const [id, i] = d.coche.split(':'), s = S.missions[id];
-      if (!s || s.etat !== 'inscrit') return;
+      if (!s || s.faites[i] > 1) return;
       s.faites[i] = s.faites[i] ? 0 : 1; sauver(); rendre(true);
     }
     else if (d.envoyer) {
-      S.missions[d.envoyer].etat = 'attente'; S.missions[d.envoyer].envoi = auj(); sauver();
-      toast('Mission envoyée pour validation'); rendre(true);
+      const e2 = S.missions[d.envoyer], k = compte(e2.faites, 1);
+      e2.faites = e2.faites.map(x => x === 1 ? 2 : x); e2.envoi = auj(); majEtat(e2); sauver();
+      toast(k > 1 ? `${k} actions envoyées pour validation` : 'Action envoyée pour validation'); rendre(true);
     }
     else if (d.valider) valider(d.valider, t);
     else if (d.complement) {
-      if (d.complement.startsWith('moi:')) { const id = d.complement.slice(4); S.missions[id].etat = 'inscrit'; }
+      if (d.complement.startsWith('moi:')) { const e2 = S.missions[d.complement.slice(4)]; e2.faites = e2.faites.map(x => x === 2 ? 1 : x); majEtat(e2); }
       else S.file = S.file.filter(f => f.id !== d.complement);
       sauver(); toast('Demande de complément envoyée'); t.closest('.valid-item').classList.add('part'); setTimeout(() => rendre(true), 450);
     }
