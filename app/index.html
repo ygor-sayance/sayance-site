@@ -151,6 +151,21 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .holo-carte .valeur { font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 10px 0 4px; }
 .holo-carte .valeur small { font-size: 17px; font-weight: 400; margin-left: 6px; letter-spacing: 0; }
 .holo-carte .depuis { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.78); }
+.holo-carte .progression { display: block; margin-top: 14px; }
+.holo-carte .rail { position: relative; display: block; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); }
+.holo-carte .rail i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, rgba(255,255,255,.7), #fff); }
+.holo-carte .cran { position: absolute; top: 50%; width: 11px; height: 11px; border-radius: 50%; translate: -50% -50%; background: #3a3555; border: 2px solid rgba(255,255,255,.55); }
+.holo-carte .cran:first-of-type { translate: 0 -50%; }
+.holo-carte .cran:last-of-type { translate: -100% -50%; }
+.holo-carte .cran.atteint { background: #fff; border-color: #fff; }
+.holo-carte .paliers { position: relative; display: block; height: 16px; margin-top: 5px; font-size: 10.5px; color: rgba(255,255,255,.7); }
+.holo-carte .paliers span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; }
+.holo-carte .paliers span:first-child { translate: 0 0; }
+.holo-carte .paliers span:last-child { translate: -100% 0; }
+.holo-carte .paliers span.ici { color: #fff; font-weight: 500; }
+.holo-carte .prochain { display: block; margin-top: 4px; font-size: 12px; color: rgba(255,255,255,.85); }
+.verrou { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #f7d88f; }
+.verrou svg { width: 12px; height: 12px; }
 .holo-carte .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); }
 .holo-carte .trio b { display: block; font-size: 16px; font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .holo-carte .trio b em { font-style: normal; font-size: 12.5px; font-weight: 400; }
@@ -200,6 +215,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .btn.clair { background: var(--encre); color: var(--nuit); }
 .btn.contour { background: none; border: 1px solid rgba(255,255,255,.3); color: var(--encre); }
 .btn[disabled] { opacity: .45; pointer-events: none; }
+.btn svg { width: 15px; height: 15px; }
 .btn.large { width: 100%; padding: 13px 16px; font-size: 15px; }
 .etat { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--doux); white-space: nowrap; }
 .etat.inscrit { background: rgba(143,168,255,.16); color: #c4d0ff; }
@@ -396,9 +412,9 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 <script src="data.js"></script>
 <script>
 (() => {
-  const M = window.MISSIONS, R = window.REWARDS, CAT = window.CATEGORIES, LEV = window.LEVIERS;
+  const M = window.MISSIONS, R = window.REWARDS, CAT = window.CATEGORIES, LEV = window.LEVIERS, PAL = window.PALIERS;
   const parId = (l, id) => l.find(x => x.id === id);
-  const CLE = 'sayance-app-v2';
+  const CLE = 'sayance-app-v3';
 
   /* ---------- icônes ---------- */
   const ico = {
@@ -411,6 +427,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     gens: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.3 3.6 5"/></svg>',
     coche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    cadenas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
     fleche: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
   };
 
@@ -418,20 +435,20 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const auj = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const etatInitial = () => ({
     role: 'collab', entreprise: '', logo: '', prenom: 'Camille', nom: 'Martin', poste: 'Cheffe de projet, direction des opérations',
-    solde: 760, depuis: '18 sept.',
+    solde: 40, depuis: '18 sept.',
     missions: {
       'env-rse': { etat: 'validee', date: '18 sept.', faites: [3, 3, 3, 3] },
       'num-partage': { etat: 'validee', date: '12 oct.', faites: [3, 3, 3, 3] },
       'savoir-relier': { etat: 'validee', date: '3 nov.', faites: [3, 3, 3, 3] },
       'perf-simplif': { etat: 'inscrit', faites: [1, 1, 0, 0] }
     },
-    rewards: { 'r-arbres': { mise: 40, date: '5 nov.' } },
-    pots: { 'r-mecenat': [120, 5], 'r-arbres': [60, 4], 'r-ecran': [1240, 9], 'r-atelier': [450, 3] },
+    rewards: { 'r-arbres': { mise: 4, date: '5 nov.' } },
+    pots: { 'r-mecenat': [70, 5], 'r-arbres': [36, 4], 'r-ecran': [186, 9], 'r-atelier': [68, 3] },
     journal: [
-      { d: '5 nov.', t: 'Contribution, 10 arbres plantés', v: -40 },
-      { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 300 },
-      { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 300 },
-      { d: '18 sept.', t: 'Mission validée, Je contribue à la définition d’actions clés en matière de RSE', v: 200 }
+      { d: '5 nov.', t: 'Don au projet collectif, 10 arbres plantés', v: -4 },
+      { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 16 },
+      { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 16 },
+      { d: '18 sept.', t: 'Mission validée, Je contribue à la définition d’actions clés en matière de RSE', v: 12 }
     ],
     file: [
       { id: 'q1', qui: 'Karim Diallo', mission: 'num-ambassadeur', date: 'hier', faites: [2, 2, 0, 0] },
@@ -459,6 +476,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     else e.etat = e.faites.includes(2) ? 'attente' : 'inscrit';
   }
   const compte = (f, v) => f.filter(x => x === v).length;
+  const palier = total => [...PAL].reverse().find(p => total >= p.seuil);
+  const suivant = total => PAL.find(p => total < p.seuil);
   const pl = (n, mot) => `${n} ${mot}${n > 1 ? 's' : ''}`;
   const etatM = id => S.missions[id] || null;
   const fmt = n => n.toLocaleString('fr-FR');
@@ -529,10 +548,11 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 
   function carteReward(r) {
     const mien = S.rewards[r.id], pot = S.pots[r.id];
-    let bas = `<span>${r.type}</span><span class="bq"><i></i>${fmt(r.briqs)} bq</span>`;
-    const jauge = r.type === 'Collective' && pot ? `<div class="jauge"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div><span class="petit">${fmt(pot[0])} / ${fmt(r.briqs)} briqs réunis par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}</span>` : '';
+    const ferme = r.palier && gagnees() < r.palier;
+    let bas = `<span>${ferme ? `<span class="verrou">${ico.cadenas}Dès ${r.palier} briqs gagnées</span>` : r.type === 'Collective' ? 'Projet collectif' : r.type}</span><span class="bq"><i></i>${fmt(r.briqs)} bq</span>`;
+    const jauge = r.type === 'Collective' && pot ? `<div class="jauge"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div><span class="petit">${fmt(pot[0])} / ${fmt(r.briqs)} briqs donnés par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}</span>` : '';
     return `<a class="rcarte" href="#/reward/${r.id}">
-      <div>${tag(null, r.cat)}${mien ? ` <span class="etat validee">${r.type === 'Collective' ? 'Vous contribuez' : 'Obtenu'}</span>` : ''}</div>
+      <div>${tag(null, r.cat)}${mien ? ` <span class="etat validee">${r.type === 'Collective' ? 'Vous y avez donné' : 'Obtenu'}</span>` : ''}${r.limite ? ` <span class="etat">Limité</span>` : ''}</div>
       <h3>${esc(r.titre)}</h3>${jauge}<div class="bas">${bas}</div></a>`;
   }
 
@@ -553,7 +573,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     }
     rangs = [...rangs].sort((a, b) => b[1].v - a[1].v);
     if (!rangs.length) return '<p class="vide-txt">Le diagramme se construit au fil des actions validées.</p>';
-    const max = rangs[0][1].v, pas = [100, 250, 500, 1000, 2500, 5000, 10000, 25000].find(p => max / p <= 5) || 50000, haut = Math.ceil(max / pas) * pas, n = haut / pas;
+    const max = rangs[0][1].v, pas = [5, 10, 25, 50, 100, 250, 500, 1000].find(p => max / p <= 5) || 2500, haut = Math.ceil(max / pas) * pas, n = haut / pas;
     const ticks = Array.from({ length: n + 1 }, (_, i) => i * pas);
     const court = t => t >= 1000 ? (t / 1000).toLocaleString('fr-FR') + 'k' : t;
     return `<div class="echelle" style="--n:${n}">
@@ -568,6 +588,14 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     return v ? `${v} action${v > 1 ? 's' : ''} sur ${n} validée${v > 1 ? 's' : ''}` : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${n}`;
   }
 
+  function progression() {
+    const tot = gagnees(), haut = PAL[PAL.length - 1].seuil, ici = palier(tot), apres = suivant(tot);
+    return `<span class="progression"><span class="rail"><i style="width:${Math.min(100, tot / haut * 100)}%"></i>
+        ${PAL.map(p => `<b class="cran${tot >= p.seuil ? ' atteint' : ''}" style="left:${p.seuil / haut * 100}%"></b>`).join('')}</span>
+      <span class="paliers">${PAL.map(p => `<span class="${p === ici ? 'ici' : ''}" style="left:${p.seuil / haut * 100}%">${p.nom}</span>`).join('')}</span>
+      <span class="prochain">${apres ? `Palier ${ici.nom}. Encore ${apres.seuil - tot} briqs pour devenir ${apres.nom}.` : `Palier ${ici.nom}, le plus haut. Les rewards limités vous sont ouverts.`}</span></span>`;
+  }
+
   function blocBriqs(details) {
     const inscrites = Object.entries(S.missions).filter(([, e]) => e.etat !== 'validee').map(([id, e]) => [parId(M, id), e]);
     const aGagner = inscrites.reduce((t, [m, e]) => t + somme(m, e.faites, x => x !== 3), 0), n = inscrites.length;
@@ -576,6 +604,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <span class="haut"><span>Ma participation</span><span class="pastille"><img src="../img/pastille.png" alt=""></span></span>
         <span class="valeur" style="display:block">${fmt(S.solde)}<small>briqs</small></span>
         <span class="depuis">${fmt(gagnees())} briqs gagnées depuis le ${S.depuis || '18 sept.'}</span>
+        ${progression()}
         <span class="trio"><span><b>${cours} <em>${cours === 1 ? 'mission' : 'missions'}</em></b><span>en cours</span></span><span><b>${attente} <em>${attente === 1 ? 'mission' : 'missions'}</em></b><span>à valider</span></span><span><b>+${fmt(aGagner)} <em>briqs</em></b><span>à remporter</span></span></span>
       </span></span></a>
       ${details ? `      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${somme(m, e.faites, x => x !== 3)}</span><small>${resumeM(m, e)}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
@@ -583,12 +612,12 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   }
 
   const DONNEES = {
-    equipe: { nom: 'Mon équipe', trimestre: [['18', 'collaborateurs actifs sur 24'], ['22', 'missions validées'], ['5 650', 'briqs distribuées']],
-      mois: [2, 3, 4, 3, 5, 4, 2, 1, 6, 7, 8, 7], annee: [['21', 'collaborateurs actifs au moins une fois, sur 24'], ['52', 'missions validées'], ['13 500', 'briqs distribuées'], ['3', 'rewards collectifs déclenchés']],
-      types: [['Numérique', { v: 3200, n: 12 }], ['RH / Management', { v: 2800, n: 9 }], ['Performance', { v: 2400, n: 14 }], ['Partage des savoirs', { v: 2100, n: 8 }], ['Environnement', { v: 1700, n: 6 }], ['Développement commercial', { v: 1300, n: 3 }]] },
-    entreprise: { nom: 'Mon entreprise', trimestre: [['640', 'collaborateurs actifs sur 1&nbsp;200'], ['287', 'missions validées'], ['74 300', 'briqs distribuées']],
-      mois: [38, 52, 61, 58, 70, 64, 31, 18, 82, 95, 104, 88], annee: [['812', 'collaborateurs actifs au moins une fois, sur 1&nbsp;200'], ['761', 'missions validées'], ['196 400', 'briqs distribuées'], ['27', 'rewards collectifs déclenchés']],
-      types: [['Numérique', { v: 41200, n: 158 }], ['Environnement', { v: 36800, n: 171 }], ['RH / Management', { v: 33500, n: 104 }], ['Performance', { v: 29900, n: 142 }], ['Innovation', { v: 21700, n: 66 }], ['Partage des savoirs', { v: 18400, n: 61 }], ['RSE et mécénat', { v: 14900, n: 59 }]] }
+    equipe: { nom: 'Mon équipe', trimestre: [['18', 'collaborateurs actifs sur 24'], ['22', 'missions validées'], ['330', 'briqs distribuées']],
+      mois: [2, 3, 4, 3, 5, 4, 2, 1, 6, 7, 8, 7], annee: [['21', 'collaborateurs actifs au moins une fois, sur 24'], ['52', 'missions validées'], ['795', 'briqs distribuées'], ['3', 'rewards collectifs déclenchés']],
+      types: [['Numérique', { v: 190, n: 12 }], ['RH / Management', { v: 165, n: 9 }], ['Performance', { v: 140, n: 14 }], ['Partage des savoirs', { v: 125, n: 8 }], ['Environnement', { v: 100, n: 6 }], ['Développement commercial', { v: 75, n: 3 }]] },
+    entreprise: { nom: 'Mon entreprise', trimestre: [['640', 'collaborateurs actifs sur 1&nbsp;200'], ['287', 'missions validées'], ['4 300', 'briqs distribuées']],
+      mois: [38, 52, 61, 58, 70, 64, 31, 18, 82, 95, 104, 88], annee: [['812', 'collaborateurs actifs au moins une fois, sur 1&nbsp;200'], ['761', 'missions validées'], ['11 550', 'briqs distribuées'], ['27', 'rewards collectifs déclenchés']],
+      types: [['Numérique', { v: 2420, n: 158 }], ['Environnement', { v: 2160, n: 171 }], ['RH / Management', { v: 1970, n: 104 }], ['Performance', { v: 1760, n: 142 }], ['Innovation', { v: 1280, n: 66 }], ['Partage des savoirs', { v: 1080, n: 61 }], ['RSE et mécénat', { v: 880, n: 59 }]] }
   };
   const blocTrimestre = cle => `<h2 class="sect">${DONNEES[cle].nom} ce trimestre</h2>
     <div class="stats">${DONNEES[cle].trimestre.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
@@ -665,14 +694,15 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       let cta;
       if (r.type === 'Collective') {
         const reste = Math.max(0, r.briqs - pot[0]), max = Math.min(S.solde, reste);
-        if (!reste) cta = `<p>La cagnotte est complète. L’entreprise déclenche le reward.</p>`;
-        else if (!max) cta = `<p>Il vous faut des briqs pour contribuer. Les missions en cours vous en rapportent.</p><a class="btn clair large" href="#/missions">Voir les missions</a>`;
+        if (!reste) cta = `<p>La cagnotte est complète. L’entreprise lance le projet.</p>`;
+        else if (!max) cta = `<p>Il vous faut des briqs pour donner. Les missions en cours vous en rapportent.</p><a class="btn clair large" href="#/missions">Voir les missions</a>`;
         else {
-          const v = Math.min(max, Math.max(10, Math.round(reste / 2 / 10) * 10));
-          cta = `<div class="curseur"><div><span>Ma contribution</span><b data-val>${v} briqs</b></div><input type="range" min="10" max="${max}" step="10" value="${v}" data-curseur></div>
-            <button class="btn large" data-contrib="${id}">Contribuer</button><p>Il manque ${fmt(reste)} briqs pour déclencher ce reward</p>`;
+          const v = Math.min(max, Math.max(1, Math.ceil(reste / 6)));
+          cta = `<div class="curseur"><div><span>Je donne</span><b data-val>${v} briqs</b></div><input type="range" min="1" max="${max}" step="1" value="${v}" data-curseur></div>
+            <button class="btn large" data-contrib="${id}">Donner mes briqs</button><p>Il manque ${fmt(reste)} briqs pour lancer ce projet</p>`;
         }
       } else if (mien) cta = `<p>Reward obtenu le ${mien.date}. L’équipe RH vous contacte pour l’organiser.</p>`;
+      else if (r.palier && gagnees() < r.palier) cta = `<button class="btn large" disabled>${ico.cadenas} Obtenir ce reward</button><p>Accessible dès ${r.palier} briqs gagnées. Vous en êtes à ${gagnees()}.</p>`;
       else if (S.solde >= r.briqs) cta = `<button class="btn large" data-obtenir="${id}">Obtenir ce reward</button><p>Il vous restera ${fmt(S.solde - r.briqs)} briqs</p>`;
       else cta = `<button class="btn large" disabled>Obtenir ce reward</button><p>Il vous manque ${fmt(r.briqs - S.solde)} briqs</p>`;
 
@@ -680,10 +710,11 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <div>${tag(null, r.cat)} <span class="etat">${r.type}</span></div>
         <h1>${esc(r.titre)}</h1>
         <div class="bloc"><h3>Le reward</h3><p>${esc(r.desc)}</p></div>
-        ${r.type === 'Collective' ? `<div class="bloc"><h3>La cagnotte de l’équipe</h3>
+        ${r.type === 'Collective' ? `<div class="bloc"><h3>La cagnotte du projet</h3>
           <div class="jauge" style="margin:4px 0 8px"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div>
-          <p>${fmt(pot[0])} briqs sur ${fmt(r.briqs)}, réunis par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}${mien ? `, dont ${mien.mise} de votre part` : ''}.</p></div>` :
-          `<div class="bloc"><h3>Le prix</h3><p><span class="bq"><i></i>${fmt(r.briqs)} briqs</span>, sur un solde de ${fmt(S.solde)} briqs.</p></div>`}
+          <p>${fmt(pot[0])} briqs sur ${fmt(r.briqs)}, donnés par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}${mien ? `, dont ${mien.mise} de votre part` : ''}. Chacun peut donner ses briqs au fil de l’eau.</p></div>` :
+          `<div class="bloc"><h3>Le prix</h3><p><span class="bq"><i></i>${fmt(r.briqs)} briqs</span>, sur un solde de ${fmt(S.solde)} briqs.</p></div>
+          ${r.palier ? `<div class="bloc"><h3>Un reward limité</h3><p>${esc(r.limite)}. Il s’ouvre au palier ${palier(r.palier).nom}, dès ${r.palier} briqs gagnées depuis le début. Les briqs dépensées comptent toujours dans ce total.</p></div>` : ''}`}
         <template data-dock>${cta}</template></div>`;
     },
 
@@ -697,7 +728,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <h2 class="sect">Mes missions réalisées</h2>
         <div class="bloc" style="padding:4px 16px">${faites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>Validée le ${e.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Vos missions validées apparaîtront ici.</p>'}</div>
         <h2 class="sect">Mes rewards</h2>
-        <div class="bloc" style="padding:4px 16px">${rw.map(([r, x]) => `<a class="ligne-m" href="#/reward/${r.id}"><b>${esc(r.titre)}</b><span class="petit">${r.type === 'Collective' ? `${x.mise} bq` : 'Obtenu'}</span><small>${r.type === 'Collective' ? 'Contribution à un reward collectif' : 'Reward individuel'}, le ${x.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucun reward pour le moment.</p>'}</div>
+        <div class="bloc" style="padding:4px 16px">${rw.map(([r, x]) => `<a class="ligne-m" href="#/reward/${r.id}"><b>${esc(r.titre)}</b><span class="petit">${r.type === 'Collective' ? `${x.mise} bq` : 'Obtenu'}</span><small>${r.type === 'Collective' ? 'Don à un projet collectif' : 'Reward individuel'}, le ${x.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucun reward pour le moment.</p>'}</div>
         <h2 class="sect">Historique de mes briqs</h2>
         <div class="bloc journal" style="padding:4px 16px">${S.journal.map(j => `<div class="ligne-m"><b style="font-weight:400">${esc(j.t)}</b><span class="v ${j.v > 0 ? 'plus' : 'moins'}">${j.v > 0 ? '+' : '−'}${fmt(Math.abs(j.v))}</span><small>${j.d}</small></div>`).join('')}</div>
         <a class="bloc-lien" href="#" data-feuille><b>Personnaliser la démo</b><span>Logo, nom, profil</span></a>`;
@@ -742,15 +773,15 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       return `<button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
         <h1>Comment ça marche ?</h1>
         <div class="etapes">
-          <div class="etape"><div><b>Je choisis une mission</b><span>Chaque mission est reliée à un enjeu de l’entreprise, avec un temps estimé et un nombre de briqs.</span></div></div>
+          <div class="etape"><div><b>Je choisis une mission</b><span>Chaque mission est reliée à un enjeu de l’entreprise. Elle compte quelques actions concrètes et rapporte entre 12 et 20 briqs.</span></div></div>
           <div class="etape"><div><b>Je réalise les actions</b><span>Une liste courte et concrète guide chaque mission. Je coche les actions au fil de l’eau.</span></div></div>
           <div class="etape"><div><b>Un référent valide</b><span>Le manager ou le référent métier indiqué sur la mission valide le travail réalisé.</span></div></div>
-          <div class="etape"><div><b>Je gagne des briqs</b><span>Je les utilise pour un reward individuel ou je les place dans un reward collectif avec mes collègues.</span></div></div>
+          <div class="etape"><div><b>Je gagne des briqs</b><span>Chaque action validée rapporte sa part de briqs. Je suis ma progression de palier en palier, comme sur une carte de fidélité.</span></div></div>
         </div>
         <h2 class="sect">Les briqs</h2>
-        <div class="bloc"><p>Les briqs sont l’unité de valeur de la participation. Chaque mission validée en rapporte, selon le temps et l’expertise qu’elle demande. Elles s’accumulent au fil des missions et rendent visible l’engagement dans la durée.</p></div>
+        <div class="bloc"><p>Les briqs sont l’unité de valeur de la participation. Une mission en rapporte entre 12 et 20, selon le temps et l’expertise qu’elle demande. Le total gagné ne baisse jamais et fait passer de palier en palier, de Contributeur à Engagé (50 briqs) puis Ambassadeur (150 briqs).</p></div>
         <h2 class="sect" id="ancre-rewards">Comment sont définies les rewards ?</h2>
-        <div class="bloc"><p>Les rewards sont choisis avec la direction et les représentants du personnel, à partir de ce que les équipes valorisent. Les rewards individuels reconnaissent un engagement personnel. Les rewards collectifs se financent à plusieurs, chaque collègue y place une partie de ses briqs et l’entreprise déclenche le reward quand la cagnotte est complète.</p></div>
+        <div class="bloc"><p>Le catalogue reste court et simple, avec quelques rewards choisis avec la direction et les représentants du personnel. Un reward individuel coûte entre 40 et 60 briqs, soit trois à quatre missions. Certains rewards limités, comme une place au CODIR, s’ouvrent à partir d’un palier. À tout moment, chacun peut aussi donner ses briqs à un projet collectif, que l’entreprise lance quand la cagnotte est complète.</p></div>
         <a class="bloc-lien" href="#/missions"><b>Voir les missions</b><span>Explorer</span></a>`;
     }
   };
@@ -789,11 +820,12 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     let briqsTxt = '';
     if (itemId.startsWith('moi:')) {
       const id = itemId.slice(4), m = parId(M, id), e = S.missions[id];
-      const gain = somme(m, e.faites, x => x === 2);
+      const gain = somme(m, e.faites, x => x === 2), avant = palier(gagnees());
       e.faites = e.faites.map(x => x === 2 ? 3 : x); majEtat(e);
       S.solde += gain;
       S.journal.unshift({ d: auj(), t: (e.etat === 'validee' ? 'Mission validée, ' : 'Actions validées, ') + m.titre, v: gain });
-      briqsTxt = `${S.prenom} gagne ${gain} briqs`;
+      const apres = palier(gagnees());
+      briqsTxt = apres !== avant ? `${S.prenom} atteint le palier ${apres.nom}` : `${S.prenom} gagne ${gain} briqs`;
     } else {
       const f = S.file.find(x => x.id === itemId);
       S.file = S.file.filter(x => x.id !== itemId);
@@ -838,8 +870,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       S.solde -= v; S.pots[r.id][0] += v;
       if (!S.rewards[r.id]) { S.pots[r.id][1] += 1; S.rewards[r.id] = { mise: 0, date: auj() }; }
       S.rewards[r.id].mise += v; S.rewards[r.id].date = auj();
-      S.journal.unshift({ d: auj(), t: 'Contribution, ' + r.titre, v: -v });
-      sauver(); toast(S.pots[r.id][0] >= r.briqs ? 'Cagnotte complète, le reward est déclenché' : `${v} briqs ajoutées à la cagnotte`); rendre(true); bump();
+      S.journal.unshift({ d: auj(), t: 'Don au projet collectif, ' + r.titre, v: -v });
+      sauver(); toast(S.pots[r.id][0] >= r.briqs ? 'Cagnotte complète, le projet est lancé' : `${v} briqs données au projet`); rendre(true); bump();
     }
     else if (d.fm) { filtreM = d.fm; const sx = t.parentElement.scrollLeft; rendre(true); vue.querySelector('.puces').scrollLeft = sx; }
     else if (d.fr) { filtreR = d.fr; const sx = t.parentElement.scrollLeft; rendre(true); vue.querySelectorAll('.puces')[route === 'accueil' ? 1 : 0].scrollLeft = sx; }
