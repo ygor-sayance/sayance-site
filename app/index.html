@@ -362,7 +362,6 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   </div>
 
   <aside class="panneau droite">
-    <h2>Ce que montre cet écran</h2>
     <div class="levier" id="levier"></div>
   </aside>
 </div>
@@ -523,7 +522,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       <div class="unite">Briqs gagnées par type de projet</div></div>`;
   }
 
-  function blocBriqs() {
+  function blocBriqs(details) {
     const inscrites = Object.entries(S.missions).filter(([, e]) => e.etat !== 'validee').map(([id, e]) => [parId(M, id), e]);
     const aGagner = inscrites.reduce((s, [m]) => s + m.briqs, 0), n = inscrites.length;
     const attente = inscrites.filter(([, e]) => e.etat === 'attente').length, cours = n - attente;
@@ -531,10 +530,10 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <span class="haut"><span>Ma participation</span><span class="pastille"><img src="../img/pastille.png" alt=""></span></span>
         <span class="valeur" style="display:block">${fmt(S.solde)}<small>briqs</small></span>
         <span class="depuis">${fmt(gagnees())} briqs gagnées depuis le ${S.depuis || '18 sept.'}</span>
-        <span class="trio"><span><b>${cours}</b><span>en cours</span></span><span><b>${attente}</b><span>à valider</span></span><span><b>+${fmt(aGagner)}</b><span>à remporter</span></span></span>
+        <span class="trio"><span><b>${cours}</b><span>${cours === 1 ? 'mission' : 'missions'} en cours</span></span><span><b>${attente}</b><span>${attente === 1 ? 'mission' : 'missions'} à valider</span></span><span><b>+${fmt(aGagner)}</b><span>à remporter</span></span></span>
       </span></span></a>
-      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>${e.etat === 'attente' ? 'En attente de validation' : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${m.actions.length}`}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
-      <div class="bloc"><h3>Mes contributions par type de projet</h3>${echelle()}</div>`;
+      ${details ? `      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>${e.etat === 'attente' ? 'En attente de validation' : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${m.actions.length}`}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
+      <div class="bloc"><h3>Mes contributions par type de projet</h3>${echelle()}</div>` : ''}`;
   }
 
   /* ---------- écrans ---------- */
@@ -543,7 +542,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       if (S.role === 'manager') return ecrans.manager(true);
       return `<p class="bonjour">Bonjour ${esc(S.prenom)}</p>
         <h1>Je m’engage sur les défis identifiés par mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
-        ${blocBriqs()}
+        ${blocBriqs(false)}
         <h2 class="sect">Les missions proposées en ce moment <a href="#/missions">Tout voir</a></h2>
         ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
         <div class="carrousel">${missionsFiltrees().map(carteMission).join('')}</div>
@@ -633,7 +632,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       const rw = Object.entries(S.rewards).map(([id, x]) => [parId(R, id), x]);
       return `<div class="profil-tete"><div class="avatar"><span>${initiales(S.prenom + ' ' + S.nom)}</span></div>
           <div><h1>${esc(S.prenom)} ${esc(S.nom)}</h1><p>${esc(S.poste)}<br>${esc(entreprise())}</p></div></div>
-        ${blocBriqs()}
+        ${blocBriqs(true)}
         <h2 class="sect">Mes missions réalisées</h2>
         <div class="bloc" style="padding:4px 16px">${faites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>Validée le ${e.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Vos missions validées apparaîtront ici.</p>'}</div>
         <h2 class="sect">Mes rewards</h2>
