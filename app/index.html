@@ -142,11 +142,24 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 }
 .holo-carte .haut { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,.85); }
 .holo-carte .haut img { width: 22px; height: 22px; border-radius: 50%; }
-.holo-carte .valeur { font-size: 44px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 14px 0 4px; }
-.holo-carte .valeur small { font-size: 16px; font-weight: 300; margin-left: 4px; }
-.holo-carte .def { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,.88); }
-.holo-carte .pied { display: flex; gap: 14px; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.8); font-weight: 300; }
-.holo-carte .pied b { font-weight: 500; }
+.holo-carte .valeur { font-size: 46px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 10px 0 16px; }
+.holo-carte .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.18); }
+.holo-carte .duo b { display: block; font-size: 20px; font-weight: 500; line-height: 1.1; }
+.holo-carte .duo span { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.82); }
+.bloc.suite { margin-top: 10px; }
+.bloc .ligne-m:first-of-type { padding-top: 4px; }
+/* diagramme en échelle : contributions par type de projet */
+.echelle { display: grid; gap: 6px; margin-top: 4px; }
+.echelle .rang { display: grid; grid-template-columns: 108px 1fr 34px; align-items: center; gap: 10px; font-size: 12.5px; position: relative; }
+.echelle .nom { color: var(--doux); line-height: 1.2; }
+.echelle .val { text-align: right; font-weight: 500; }
+.echelle .piste { position: relative; height: 22px; background-image: linear-gradient(to right, rgba(255,255,255,.13) 1px, transparent 1px); background-size: calc(100% / var(--n)) 100%; border-right: 1px solid rgba(255,255,255,.13); }
+.echelle .piste i { position: absolute; left: 0; top: 6px; height: 10px; border-radius: 0 4px 4px 0; background: var(--rose-clair); transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.echelle .rang:hover .piste i { background: #f7a3c6; }
+.echelle .axe .piste { height: 14px; background: none; border: 0; }
+.echelle .axe .piste span { position: absolute; top: 0; translate: -50% 0; font-size: 10.5px; color: var(--pale); }
+.echelle [data-tip]:hover::after { content: attr(data-tip); position: absolute; left: 118px; bottom: 100%; z-index: 5; padding: 5px 9px; border-radius: 8px; background: var(--encre); color: var(--nuit); font-size: 12px; white-space: nowrap; pointer-events: none; }
+.echelle .unite { font-size: 11px; color: var(--pale); margin-top: 2px; }
 
 /* puces de filtre */
 .puces { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 14px; padding: 0 18px; }
@@ -225,8 +238,11 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .ressources { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
 .ressources li { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
 .ressources svg { width: 16px; height: 16px; color: var(--rose-clair); flex: none; }
-.cta { position: sticky; bottom: 82px; margin-top: 16px; padding: 12px; border-radius: 22px; background: rgba(36,42,64,.9); backdrop-filter: blur(12px); border: 1px solid var(--ligne); display: grid; gap: 8px; }
-.cta p { margin: 0; font-size: 13px; color: var(--doux); text-align: center; }
+.dock { position: absolute; left: 12px; right: 12px; bottom: 86px; z-index: 24; padding: 10px; border-radius: 22px; background: rgba(36,42,64,.94); backdrop-filter: blur(14px); border: 1px solid var(--ligne); display: grid; gap: 6px; box-shadow: 0 -10px 30px rgba(10,12,24,.35); }
+.dock[hidden] { display: none; }
+.dock p { margin: 0; font-size: 12.5px; color: var(--doux); text-align: center; line-height: 1.35; }
+.dock .btn.large { padding: 12px 16px; }
+.app.avec-dock .vue { padding-bottom: 230px; }
 .curseur { display: grid; gap: 6px; }
 .curseur input { width: 100%; accent-color: var(--rose); }
 .curseur div { display: flex; justify-content: space-between; font-size: 13px; color: var(--doux); }
@@ -281,6 +297,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 
 .toast { position: absolute; left: 50%; bottom: 96px; translate: -50% 20px; z-index: 50; max-width: calc(100% - 40px); width: max-content; padding: 10px 16px; border-radius: 14px; background: var(--encre); color: var(--nuit); font-size: 13.5px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transition: opacity .25s, translate .25s; pointer-events: none; text-align: center; }
 .toast.vu { opacity: 1; translate: -50% 0; }
+.ecran:has(.avec-dock) .toast { bottom: 210px; }
 .envol { position: absolute; z-index: 60; pointer-events: none; font-weight: 600; color: #94e8cb; animation: envol 1.2s ease-out forwards; }
 @keyframes envol { to { transform: translateY(-60px); opacity: 0; } }
 
@@ -298,6 +315,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   .encoche { display: none; }
   .entete { padding-top: calc(14px + env(safe-area-inset-top)); }
   .onglets { bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .dock { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -323,6 +341,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
           <a class="solde" href="#/profil" id="solde"></a>
         </header>
         <main class="vue" id="vue"></main>
+        <div class="dock" id="dock" hidden></div>
         <nav class="onglets" id="onglets"></nav>
       </div>
       <div class="feuille" id="feuille"><div>
@@ -365,8 +384,9 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const auj = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const etatInitial = () => ({
     role: 'collab', entreprise: '', logo: '', prenom: 'Camille', nom: 'Martin', poste: 'Cheffe de projet, direction des opérations',
-    solde: 510,
+    solde: 710,
     missions: {
+      'env-rse': { etat: 'validee', date: '18 sept.', faites: [1, 1, 1, 1] },
       'num-partage': { etat: 'validee', date: '12 oct.', faites: [1, 1, 1, 1] },
       'savoir-relier': { etat: 'validee', date: '3 nov.', faites: [1, 1, 1, 1] },
       'perf-simplif': { etat: 'inscrit', faites: [1, 1, 0, 0] }
@@ -376,7 +396,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     journal: [
       { d: '5 nov.', t: 'Contribution, 10 arbres plantés', v: -40 },
       { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 250 },
-      { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 300 }
+      { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 300 },
+      { d: '18 sept.', t: 'Mission validée, Je contribue à la définition d’actions clés en matière de RSE', v: 200 }
     ],
     file: [
       { id: 'q1', qui: 'Karim Diallo', mission: 'num-ambassadeur', date: 'hier' },
@@ -478,15 +499,32 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const missionsFiltrees = () => filtreM === 'Toutes' ? M : M.filter(m => m.cats.includes(filtreM));
   const rewardsFiltrees = () => filtreR === 'Tous' ? R : R.filter(r => r.type === filtreR);
 
-  function holoCarte() {
-    const enCours = Object.values(S.missions).filter(m => m.etat !== 'validee').length;
-    const validees = Object.values(S.missions).filter(m => m.etat === 'validee').length;
+  function echelle() {
+    const parType = {};
+    Object.entries(S.missions).filter(([, e]) => e.etat === 'validee').forEach(([id]) => {
+      const m = parId(M, id);
+      m.cats.forEach(c => { parType[c] = parType[c] || { v: 0, n: 0 }; parType[c].v += m.briqs; parType[c].n += 1; });
+    });
+    const rangs = Object.entries(parType).sort((a, b) => b[1].v - a[1].v);
+    if (!rangs.length) return '<p class="vide-txt">Le diagramme se construit au fil des missions validées.</p>';
+    const max = rangs[0][1].v, pas = max <= 600 ? 100 : max <= 1500 ? 250 : 500, haut = Math.ceil(max / pas) * pas, n = haut / pas;
+    const ticks = Array.from({ length: n + 1 }, (_, i) => i * pas);
+    return `<div class="echelle" style="--n:${n}">
+      ${rangs.map(([c, x]) => `<div class="rang" data-tip="${esc(c)}, ${x.n} mission${x.n > 1 ? 's' : ''} validée${x.n > 1 ? 's' : ''}"><span class="nom">${esc(c)}</span><div class="piste"><i style="width:${x.v / haut * 100}%"></i></div><span class="val">${fmt(x.v)}</span></div>`).join('')}
+      <div class="rang axe"><span></span><div class="piste">${ticks.map(t => `<span style="left:${t / haut * 100}%">${t}</span>`).join('')}</div><span></span></div>
+      <div class="unite">Briqs gagnées par type de projet</div></div>`;
+  }
+
+  function blocBriqs() {
+    const inscrites = Object.entries(S.missions).filter(([, e]) => e.etat !== 'validee').map(([id, e]) => [parId(M, id), e]);
+    const aGagner = inscrites.reduce((s, [m]) => s + m.briqs, 0), n = inscrites.length;
     return `<a class="holo-carte" href="#/profil" data-holo>
-      <div class="haut"><span>Mes briqs</span><img src="../img/pastille.png" alt=""></div>
-      <div class="valeur" data-compteur>${fmt(S.solde)}<small>briqs</small></div>
-      <div class="def">l’unité de valeur de la participation</div>
-      <div class="pied"><span><b>${enCours}</b> mission${enCours > 1 ? 's' : ''} en cours</span><span><b>${validees}</b> validée${validees > 1 ? 's' : ''}</span><span><b>${fmt(gagnees())}</b> gagnées</span></div>
-    </a>`;
+        <div class="haut"><span>Mon solde de briqs</span><img src="../img/pastille.png" alt=""></div>
+        <div class="valeur" data-compteur>${fmt(S.solde)}</div>
+        <div class="duo"><div><b>${n}</b><span>mission${n > 1 ? 's' : ''} en cours</span></div><div><b>+${fmt(aGagner)}</b><span>à remporter</span></div></div>
+      </a>
+      <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>${e.etat === 'attente' ? 'En attente de validation' : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${m.actions.length}`}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
+      <div class="bloc"><h3>Mes contributions par type de projet</h3>${echelle()}</div>`;
   }
 
   /* ---------- écrans ---------- */
@@ -495,7 +533,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       if (S.role === 'manager') return ecrans.manager(true);
       return `<p class="bonjour">Bonjour ${esc(S.prenom)}</p>
         <h1>Je m’engage pour faire bouger mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
-        ${holoCarte()}
+        ${blocBriqs()}
         <h2 class="sect">Les missions proposées en ce moment <a href="#/missions">Tout voir</a></h2>
         ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
         <div class="carrousel">${missionsFiltrees().map(carteMission).join('')}</div>
@@ -541,7 +579,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <div class="bloc"><h3>À savoir pour valider la mission</h3><p>${esc(m.savoir)}</p></div>
         <div class="bloc"><h3>Les livrables</h3><p>${esc(m.livrables)}</p></div>
         <div class="bloc"><h3>Quelques ressources</h3><ul class="ressources">${m.ressources.map(r => `<li>${ico.doc}${esc(r)}</li>`).join('')}</ul></div>
-        <div class="cta">${cta}</div></div>`;
+        <template data-dock>${cta}</template></div>`;
     },
 
     rewards() {
@@ -576,30 +614,18 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
           <div class="jauge" style="margin:4px 0 8px"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div>
           <p>${fmt(pot[0])} briqs sur ${fmt(r.briqs)}, réunis par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}${mien ? `, dont ${mien.mise} de votre part` : ''}.</p></div>` :
           `<div class="bloc"><h3>Le prix</h3><p><span class="bq"><i></i>${fmt(r.briqs)} briqs</span>, sur un solde de ${fmt(S.solde)} briqs.</p></div>`}
-        <div class="cta">${cta}</div></div>`;
+        <template data-dock>${cta}</template></div>`;
     },
 
     profil() {
       const liste = Object.entries(S.missions).map(([id, e]) => [parId(M, id), e]);
       const enCours = liste.filter(([, e]) => e.etat !== 'validee'), faites = liste.filter(([, e]) => e.etat === 'validee');
-      const parTheme = {};
-      faites.forEach(([m]) => m.cats.forEach(c => parTheme[c] = (parTheme[c] || 0) + m.briqs));
-      const maxT = Math.max(1, ...Object.values(parTheme));
       const rw = Object.entries(S.rewards).map(([id, x]) => [parId(R, id), x]);
       return `<div class="profil-tete"><div class="avatar"><span>${initiales(S.prenom + ' ' + S.nom)}</span></div>
           <div><h1>${esc(S.prenom)} ${esc(S.nom)}</h1><p>${esc(S.poste)}<br>${esc(entreprise())}</p></div></div>
-        ${holoCarte()}
-        <div class="stats">
-          <div><b>${faites.length}</b><span>mission${faites.length > 1 ? 's' : ''} réalisée${faites.length > 1 ? 's' : ''}</span></div>
-          <div><b>${fmt(gagnees())}</b><span>briqs gagnées</span></div>
-          <div><b>${rw.length}</b><span>${rw.length > 1 ? 'rewards obtenus ou soutenus' : 'reward obtenu ou soutenu'}</span></div>
-        </div>
-        <h2 class="sect">Mes missions en cours</h2>
-        <div class="bloc" style="padding:4px 16px">${enCours.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="etat ${e.etat}">${e.etat === 'inscrit' ? `${e.faites.filter(Boolean).length}/${m.actions.length}` : 'En attente'}</span><small>${esc(m.cats[0])}, ${m.briqs} briqs à la clé</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
+        ${blocBriqs()}
         <h2 class="sect">Mes missions réalisées</h2>
         <div class="bloc" style="padding:4px 16px">${faites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>Validée le ${e.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Vos missions validées apparaîtront ici.</p>'}</div>
-        <h2 class="sect">Mes thèmes d’engagement</h2>
-        <div class="bloc themes">${Object.entries(parTheme).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="theme" style="--c:${CAT[c]}"><span>${esc(c)}</span><span class="petit">${v} briqs</span><div class="jauge"><i style="width:${v / maxT * 100}%"></i></div></div>`).join('') || '<p class="vide-txt">Les thèmes se dessinent au fil des missions validées.</p>'}</div>
         <h2 class="sect">Mes rewards</h2>
         <div class="bloc" style="padding:4px 16px">${rw.map(([r, x]) => `<a class="ligne-m" href="#/reward/${r.id}"><b>${esc(r.titre)}</b><span class="petit">${r.type === 'Collective' ? `${x.mise} bq` : 'Obtenu'}</span><small>${r.type === 'Collective' ? 'Contribution à un reward collectif' : 'Reward individuel'}, le ${x.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucun reward pour le moment.</p>'}</div>
         <h2 class="sect">Historique de mes briqs</h2>
@@ -653,6 +679,9 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     if (route === 'profil' && S.role === 'manager') route = 'manager';
     const y = vue.scrollTop;
     vue.innerHTML = ecrans[route](arg);
+    const tpl = vue.querySelector('template[data-dock]'), dock = document.getElementById('dock');
+    dock.hidden = !tpl; dock.innerHTML = tpl ? tpl.innerHTML : '';
+    document.querySelector('.app').classList.toggle('avec-dock', !!tpl);
     entete(); onglets(route);
     levier(route === 'accueil' && S.role === 'manager' ? 'manager' : (route === 'reward' && parId(R, arg)?.type === 'Collective' ? 'reward' : (route === 'reward' ? 'rewards' : route)));
     if (garderScroll) { vue.querySelectorAll(':scope > *').forEach(n => n.style.animation = 'none'); vue.scrollTop = y; }
@@ -718,7 +747,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       sauver(); toast('Reward obtenu, bravo'); rendre(true); bump();
     }
     else if (d.contrib) {
-      const r = parId(R, d.contrib), v = +vue.querySelector('[data-curseur]').value;
+      const r = parId(R, d.contrib), v = +document.querySelector('[data-curseur]').value;
       S.solde -= v; S.pots[r.id][0] += v;
       if (!S.rewards[r.id]) { S.pots[r.id][1] += 1; S.rewards[r.id] = { mise: 0, date: auj() }; }
       S.rewards[r.id].mise += v; S.rewards[r.id].date = auj();
@@ -735,8 +764,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     else if (d.effaceLogo !== undefined) { S.logo = ''; sauver(); perso(); entete(); }
   });
 
-  vue.addEventListener('input', e => {
-    if (e.target.matches('[data-curseur]')) vue.querySelector('[data-val]').textContent = e.target.value + ' briqs';
+  document.addEventListener('input', e => {
+    if (e.target.matches('[data-curseur]')) document.querySelector('[data-val]').textContent = e.target.value + ' briqs';
   });
 
   function bump() { const s = document.getElementById('solde'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
