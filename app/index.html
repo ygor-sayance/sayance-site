@@ -289,9 +289,21 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 .valid-item { padding: 14px; border-radius: 18px; background: var(--carte); border: 1px solid var(--ligne); display: grid; gap: 10px; }
 .valid-item .qui { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--doux); }
 .valid-item .qui i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; background: linear-gradient(135deg, #9fd7ff, #c9a7ff); color: var(--nuit); }
-.valid-item h3 { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
-.valid-item .actions { display: flex; gap: 8px; }
-.valid-item .actions .btn { flex: 1; }
+.valid-item .qui span { line-height: 1.4; }
+.valid-item .qui b { color: var(--encre); font-weight: 500; }
+.valid-item .intitule { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.valid-item .meta { margin-top: -4px; }
+.valid-item h4 { margin: 2px 0 0; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--pale); }
+.valid-item .faites { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.valid-item .faites li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; font-size: 13.5px; color: var(--doux); }
+.valid-item .faites svg { width: 16px; height: 16px; margin-top: 2px; color: #4fd1a5; }
+.valid-item .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.valid-item .actions .btn { padding: 9px 10px; font-size: 13px; line-height: 1.25; }
+.valid-item .actions .ecrire { grid-column: 1 / -1; }
+.valid-item .message { display: none; gap: 8px; }
+.valid-item.ecrit .message { display: grid; }
+.valid-item textarea { width: 100%; min-height: 76px; resize: vertical; border-radius: 12px; border: 1px solid var(--ligne); background: rgba(255,255,255,.05); color: var(--encre); font: inherit; font-size: 13.5px; padding: 10px; outline: none; }
+.valid-item textarea:focus { border-color: var(--rose-clair); }
 .valid-item.part { animation: part .45s ease forwards; }
 @keyframes part { to { opacity: 0; transform: translateX(30px); height: 0; padding: 0; margin: 0; } }
 
@@ -483,7 +495,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
 
   function carteMission(m) {
     const e = etatM(m.id);
-    const action = e ? `<span class="etat ${e.etat}">${libelleEtat[e.etat]}</span>` : `<span class="btn" data-contribuer="${m.id}">Je contribue</span>`;
+    const action = S.role === 'manager' ? `<span class="etat">${m.inscrits} inscrit${m.inscrits > 1 ? 's' : ''}</span>` : e ? `<span class="etat ${e.etat}">${libelleEtat[e.etat]}</span>` : `<span class="btn" data-contribuer="${m.id}">Je contribue</span>`;
     return `<a class="mcarte" href="#/mission/${m.id}">
       <div class="tags">${m.cats.map(c => tag(c)).join('')}${m.tag ? tag(m.cats[0], m.tag) : ''}</div>
       <h3>${esc(m.titre)}</h3>${m.resume ? `<p>${esc(m.resume)}</p>` : ''}
@@ -564,7 +576,8 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       const e = etatM(id), faites = e ? e.faites : [];
       const nbFaites = faites.filter(Boolean).length, tout = nbFaites === m.actions.length;
       let cta;
-      if (!e) cta = `<button class="btn large" data-contribuer="${m.id}">Je contribue</button><p>Vous rejoignez ${m.inscrits} collègue${m.inscrits > 1 ? 's' : ''} déjà inscrit${m.inscrits > 1 ? 's' : ''}</p>`;
+      if (S.role === 'manager') cta = `<button class="btn large" data-proposer>Proposer à mon équipe</button><p>${m.inscrits} collaborateur${m.inscrits > 1 ? 's' : ''} inscrit${m.inscrits > 1 ? 's' : ''} à cette mission</p>`;
+      else if (!e) cta = `<button class="btn large" data-contribuer="${m.id}">Je contribue</button><p>Vous rejoignez ${m.inscrits} collègue${m.inscrits > 1 ? 's' : ''} déjà inscrit${m.inscrits > 1 ? 's' : ''}</p>`;
       else if (e.etat === 'inscrit') cta = `<button class="btn large" data-envoyer="${m.id}" ${tout ? '' : 'disabled'}>Envoyer pour validation</button><p>${tout ? 'Toutes les actions sont faites' : `${nbFaites} action${nbFaites > 1 ? 's' : ''} sur ${m.actions.length}, cochez-les au fur et à mesure`}</p>`;
       else if (e.etat === 'attente') cta = `<p>Envoyée le ${e.envoi || auj()}. ${esc(m.valide[0])} va valider votre mission.</p><button class="btn contour large" data-role="manager">Passer en vue manager pour valider</button>`;
       else cta = `<p>Mission validée le ${e.date}. Vous avez gagné <b>${m.briqs} briqs</b>.</p><a class="btn clair large" href="#/rewards">Utiliser mes briqs</a>`;
@@ -584,7 +597,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
         <div class="bloc"><h3>Les objectifs</h3><ol>${m.objectifs.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
         <div class="bloc"><h3>Les actions à compléter pour obtenir les briqs</h3><ul class="coches">${m.actions.map((a, i) =>
           `<li><button class="coche" role="checkbox" aria-checked="${!!faites[i]}" data-coche="${m.id}:${i}" ${e && e.etat === 'inscrit' ? '' : 'disabled'}><span class="case">${ico.coche}</span><span>${esc(a)}</span></button></li>`).join('')}</ul>
-          ${!e ? '<p class="petit" style="margin-top:10px">Inscrivez-vous pour cocher les actions.</p>' : ''}</div>
+          ${!e && S.role !== 'manager' ? '<p class="petit" style="margin-top:10px">Inscrivez-vous pour cocher les actions.</p>' : ''}</div>
         <div class="bloc"><h3>À savoir pour valider la mission</h3><p>${esc(m.savoir)}</p></div>
         <div class="bloc"><h3>Les livrables</h3><p>${esc(m.livrables)}</p></div>
         <div class="bloc"><h3>Quelques ressources</h3><ul class="ressources">${m.ressources.map(r => `<li>${ico.doc}${esc(r)}</li>`).join('')}</ul></div>
@@ -647,11 +660,15 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
       const file = [...attente, ...S.file];
       return `<p class="bonjour">Bonjour Claire</p>
         <h1>${file.length ? `${file.length} mission${file.length > 1 ? 's' : ''} <span class="serif iris">à valider</span>` : 'Toutes les missions <span class="serif iris">sont validées</span>'}</h1>
-        <div class="liste" id="file">${file.map(f => { const m = parId(M, f.mission); return `<div class="valid-item" data-item="${f.id}">
-          <div class="qui"><i>${initiales(f.qui)}</i><span><b style="color:var(--encre);font-weight:500">${esc(f.qui)}</b>, envoyée ${/^\d/.test(f.date) ? 'le ' + f.date : f.date}</span></div>
-          <h3>${esc(m.titre)}</h3>
-          <div class="meta"><span>${m.actions.length} actions faites</span><span class="bq"><i></i>${m.briqs} bq</span></div>
-          <div class="actions"><button class="btn contour" data-complement="${f.id}">À compléter</button><button class="btn" data-valider="${f.id}">Valider</button></div></div>`; }).join('')}</div>
+        <div class="liste" id="file">${file.map(f => { const m = parId(M, f.mission), prenom = f.qui.split(' ')[0], n = m.actions.length; return `<div class="valid-item" data-item="${f.id}">
+          <div class="qui"><i>${initiales(f.qui)}</i><span><b>${esc(f.qui)}</b> a réussi ${n} action${n > 1 ? 's' : ''} pour la mission</span></div>
+          <p class="intitule">« ${esc(m.titre)} »</p>
+          <div class="meta"><span>Envoyée ${/^\d/.test(f.date) ? 'le ' + f.date : f.date}</span><span class="bq"><i></i>${m.briqs} bq à valider</span></div>
+          <h4>Les actions</h4>
+          <ul class="faites">${m.actions.map(a => `<li>${ico.coche}<span>${esc(a)}</span></li>`).join('')}</ul>
+          <div class="actions"><button class="btn contour" data-complement="${f.id}">Demander un complément</button><button class="btn" data-valider="${f.id}">Valider</button>
+            <button class="btn contour ecrire" data-ecrire="${f.id}">Écrire à ${esc(prenom)}</button></div>
+          <div class="message"><textarea aria-label="Message à ${esc(prenom)}">Bonjour ${esc(prenom)}, </textarea><button class="btn clair" data-envoi-msg="${esc(prenom)}">Envoyer</button></div></div>`; }).join('')}</div>
         <h2 class="sect">Votre équipe ce trimestre</h2>
         <div class="stats">
           <div><b>18</b><span>collaborateurs actifs sur 24</span></div>
@@ -729,7 +746,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   }
 
   document.addEventListener('click', e => {
-    const t = e.target.closest('[data-contribuer],[data-coche],[data-envoyer],[data-valider],[data-complement],[data-obtenir],[data-contrib],[data-fm],[data-fr],[data-retour],[data-role],[data-feuille],[data-info],[data-reset],[data-efface-logo],#feuille');
+    const t = e.target.closest('[data-contribuer],[data-coche],[data-envoyer],[data-valider],[data-complement],[data-obtenir],[data-contrib],[data-fm],[data-fr],[data-retour],[data-role],[data-ecrire],[data-envoi-msg],[data-proposer],[data-feuille],[data-info],[data-reset],[data-efface-logo],#feuille');
     if (!t) return;
     if (t.id === 'feuille') { if (e.target === t) t.classList.remove('ouverte'); return; }
     const d = t.dataset;
@@ -768,6 +785,9 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     else if (d.retour !== undefined) { history.length > 1 ? history.back() : (location.hash = '#/accueil'); }
     else if (d.role) { e.preventDefault(); S.role = d.role; sauver(); perso(); location.hash = S.role === 'manager' ? '#/manager' : '#/accueil'; rendre(); }
     else if (d.feuille !== undefined) { e.preventDefault(); document.getElementById('feuille').classList.add('ouverte'); }
+    else if (d.ecrire) { const it = t.closest('.valid-item'); it.classList.toggle('ecrit'); const ta = it.querySelector('textarea'); if (it.classList.contains('ecrit')) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
+    else if (d.envoiMsg) { t.closest('.valid-item').classList.remove('ecrit'); toast('Message envoyé à ' + d.envoiMsg); }
+    else if (d.proposer !== undefined) toast('Mission proposée à votre équipe');
     else if (d.info) toast('Dans l’application déployée, ce bouton ouvre la messagerie interne');
     else if (d.reset !== undefined) { const ent = S.entreprise, logo = S.logo; S = etatInitial(); S.entreprise = ent; S.logo = logo; sauver(); perso(); location.hash = '#/accueil'; rendre(); toast('Démo remise à zéro'); }
     else if (d.effaceLogo !== undefined) { S.logo = ''; sauver(); perso(); entete(); }
