@@ -195,7 +195,7 @@ h3 { font-size: 20px; font-weight: 500; }
 .app .tel { width: min(300px, 70vw); justify-self: center; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
 .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
 .bloc { border-radius: 16px; overflow: hidden; background: var(--carte); border: 1px solid var(--ligne); display: flex; flex-direction: column; }
-.bloc img { background: #fff; aspect-ratio: 16 / 8; object-fit: cover; object-position: top left; width: 100%; }
+.bloc img { background: var(--nuit); aspect-ratio: 16 / 8; object-fit: cover; object-position: top left; width: 100%; }
 .bloc div { padding: 16px 18px 20px; }
 .bloc p { margin: 6px 0 0; color: var(--doux); font-size: 15px; }
 .biais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 22px; margin-top: 44px; }
