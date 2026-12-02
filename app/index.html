@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sayance, l’application d’engagement</title>
+<meta name="description" content="Démonstration de l’application Sayance : missions, briqs et rewards pour faire participer les équipes aux enjeux de l’entreprise.">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<meta name="theme-color" content="#1d2236">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sayance, l’application d’engagement">
+<meta property="og:description" content="Je m’engage pour faire bouger mon entreprise, et je gagne des rewards.">
+<meta property="og:image" content="https://sayance.fr/img/og-sayance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+@property --mx { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+@property --my { syntax: '<percentage>'; inherits: true; initial-value: 30%; }
+:root {
+  color-scheme: dark;
+  --nuit: #1d2236; --nuit-2: #242a40; --carte: #262c45; --carte-2: #2d3452;
+  --encre: #f4f1f8; --doux: #bdb8d0; --pale: #8d88a6;
+  --rose: #e14d8b; --rose-clair: #f07fae; --ligne: rgba(255,255,255,.12);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--nuit) url(../img/fond-1.jpg) center / cover fixed;
+  color: var(--encre); font: 15px/1.5 "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .12; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+.serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; }
+.iris {
+  background: linear-gradient(100deg, #fff 0%, #ffd6ec 30%, #cfe8ff 55%, #e8d9ff 75%, #fff 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: iris 9s ease-in-out infinite alternate;
+}
+@keyframes iris { to { background-position: 100% 0; } }
+
+/* ---------- mise en scène : panneaux autour du téléphone ---------- */
+.scene { min-height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 48px; align-items: center; padding: 24px 40px; }
+.panneau { max-width: 320px; }
+.panneau.gauche { justify-self: end; }
+.panneau.droite { justify-self: start; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 26px; }
+.marque img { width: 34px; height: 34px; border-radius: 50%; }
+.marque b { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.marque sup { color: var(--rose-clair); font-weight: 400; }
+.panneau h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--pale); margin: 0 0 12px; }
+.panneau p { color: var(--doux); margin: 0 0 18px; }
+.panneau .retour { font-size: 14px; color: var(--doux); text-decoration: none; border-bottom: 1px solid var(--ligne); }
+.levier { display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: start; padding: 18px; border: 1px solid var(--ligne); border-radius: 18px; background: rgba(29,34,54,.55); backdrop-filter: blur(8px); transition: opacity .3s; }
+.levier img { width: 48px; height: 48px; }
+.levier b { display: block; font-weight: 500; margin-bottom: 4px; }
+.levier span { color: var(--doux); font-size: 14px; }
+.levier.change { opacity: 0; }
+
+/* formulaire de personnalisation (panneau et feuille du profil) */
+.perso { display: grid; gap: 14px; }
+.perso label { display: grid; gap: 6px; font-size: 13px; color: var(--doux); }
+.perso input[type=text] { background: rgba(255,255,255,.06); border: 1px solid var(--ligne); border-radius: 12px; padding: 10px 12px; outline: none; }
+.perso input[type=text]:focus { border-color: var(--rose-clair); }
+.fichier { display: flex; gap: 8px; align-items: center; }
+.fichier .vignette { width: 44px; height: 44px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.3); display: grid; place-items: center; overflow: hidden; background: rgba(255,255,255,.04); font-size: 10px; color: var(--pale); text-align: center; line-height: 1.1; }
+.fichier .vignette img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.mini-btn { border: 1px solid var(--ligne); background: rgba(255,255,255,.05); border-radius: 999px; padding: 7px 12px; font-size: 13px; }
+.mini-btn:hover { border-color: rgba(255,255,255,.35); }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,.06); }
+.roles button { border: 0; background: none; border-radius: 10px; padding: 8px; font-size: 13px; color: var(--doux); }
+.roles button[aria-pressed=true] { background: var(--encre); color: var(--nuit); font-weight: 500; }
+.lien-discret { background: none; border: 0; padding: 0; color: var(--pale); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; justify-self: start; }
+
+/* ---------- le téléphone ---------- */
+.telephone {
+  position: relative; width: 390px; height: min(844px, calc(100vh - 48px)); border-radius: 52px; padding: 11px;
+  background: linear-gradient(145deg, #3a3f55, #0d1020 40%, #1b1f30); box-shadow: 0 40px 90px rgba(5,6,20,.6), inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.ecran { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: var(--nuit); isolation: isolate; }
+.encoche { position: absolute; top: 10px; left: 50%; translate: -50% 0; width: 110px; height: 30px; border-radius: 20px; background: #05060d; z-index: 30; }
+
+/* ---------- l'application ---------- */
+.app { height: 100%; display: flex; flex-direction: column; }
+.entete { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 50px 18px 12px; background: linear-gradient(var(--nuit) 70%, rgba(29,34,54,0)); }
+.client { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.client .logo { height: 36px; min-width: 36px; max-width: 120px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
+.client .logo.vide { width: 80px; border: 1px dashed rgba(255,255,255,.35); font-size: 9.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--pale); }
+.client .logo img { height: 36px; width: auto; max-width: 120px; object-fit: contain; background: #fff; padding: 4px 6px; border-radius: 10px; }
+.client .nom { font-weight: 500; font-size: 14px; line-height: 1.15; }
+.client .nom small { display: block; font-weight: 300; font-size: 11px; color: var(--pale); }
+.client .nom.vide { color: var(--pale); font-weight: 400; }
+.solde { display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 999px; border: 1px solid var(--ligne); background: rgba(255,255,255,.05); text-decoration: none; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.solde img { width: 22px; height: 22px; border-radius: 50%; }
+.solde small { font-weight: 300; color: var(--doux); }
+.solde.bump { animation: bump .6s; }
+@keyframes bump { 40% { transform: scale(1.12); border-color: var(--rose-clair); } }
+
+.vue { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0 18px 110px; scroll-behavior: smooth; scrollbar-width: none; }
+.vue::-webkit-scrollbar { display: none; }
+.vue > * { animation: entre .35s ease both; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+
+.onglets { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 25; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px; border-radius: 26px; background: rgba(36,42,64,.82); backdrop-filter: blur(14px); border: 1px solid var(--ligne); }
+.onglets a { display: grid; justify-items: center; gap: 2px; padding: 7px 0 5px; border-radius: 20px; text-decoration: none; font-size: 11px; color: var(--pale); position: relative; }
+.onglets a svg { width: 22px; height: 22px; }
+.onglets a.actif { color: var(--encre); background: rgba(255,255,255,.07); }
+.onglets a.actif svg { color: var(--rose-clair); }
+.onglets .pastille-notif { position: absolute; top: 4px; right: calc(50% - 20px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--rose); color: #fff; font-size: 10px; display: grid; place-items: center; font-weight: 600; }
+
+/* titres */
+.bonjour { color: var(--doux); margin: 6px 0 4px; font-size: 14px; }
+h1 { font-size: 27px; line-height: 1.12; font-weight: 500; margin: 0 0 20px; letter-spacing: -.01em; text-wrap: balance; }
+h1 .serif { font-size: 1.12em; font-style: italic; }
+h2.sect { font-size: 18px; font-weight: 500; margin: 28px 0 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decoration: none; white-space: nowrap; }
+
+/* carte holographique des briqs */
+.holo-carte {
+  --mx: 30%; --my: 30%; position: relative; border-radius: 22px; padding: 18px 18px 16px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #2b2346, #1e2a48 55%, #2a1f3f); border: 1px solid rgba(255,255,255,.16); text-decoration: none; display: block;
+  transition: transform .3s ease;
+}
+.holo-carte::before {
+  content: ""; position: absolute; inset: -40%; z-index: -1; opacity: .55; mix-blend-mode: screen;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.35), transparent 28%),
+    conic-gradient(from 200deg at var(--mx) var(--my), #ff8fc4, #9fd7ff, #c9a7ff, #ffe0f0, #8ff0d6, #ff8fc4);
+  filter: blur(26px) saturate(1.1);
+}
+.holo-carte::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
+  background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 6px, rgba(255,255,255,.06) 6px 7px);
+}
+.holo-carte .haut { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,.85); }
+.holo-carte .haut img { width: 22px; height: 22px; border-radius: 50%; }
+.holo-carte .valeur { font-size: 44px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 14px 0 4px; }
+.holo-carte .valeur small { font-size: 16px; font-weight: 300; margin-left: 4px; }
+.holo-carte .def { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,.88); }
+.holo-carte .pied { display: flex; gap: 14px; margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.8); font-weight: 300; }
+.holo-carte .pied b { font-weight: 500; }
+
+/* puces de filtre */
+.puces { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 14px; padding: 0 18px; }
+.puces::-webkit-scrollbar { display: none; }
+.puce { flex: none; border: 1px solid var(--c, var(--ligne)); color: var(--c, var(--doux)); background: none; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; white-space: nowrap; transition: background .2s, color .2s; }
+.puce[aria-pressed=true] { background: var(--c, var(--encre)); color: var(--nuit); border-color: var(--c, var(--encre)); font-weight: 500; }
+.tag { display: inline-block; border: 1px solid var(--c); color: var(--c); border-radius: 999px; padding: 2px 10px; font-size: 11.5px; white-space: nowrap; }
+
+/* cartes de mission */
+.carrousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -18px; padding: 2px 18px 6px; scrollbar-width: none; }
+.carrousel::-webkit-scrollbar { display: none; }
+.carrousel > * { flex: 0 0 82%; scroll-snap-align: start; }
+.liste { display: grid; gap: 12px; }
+.mcarte { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: 20px; background: var(--carte); border: 1px solid var(--ligne); text-decoration: none; transition: border-color .2s, transform .2s; }
+.mcarte:hover { border-color: rgba(255,255,255,.28); }
+.mcarte:active { transform: scale(.985); }
+.mcarte .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.mcarte h3 { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; }
+.mcarte p { margin: -4px 0 0; font-size: 13px; color: var(--doux); }
+.mcarte .bas { margin-top: auto; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.meta { display: flex; gap: 10px; align-items: center; font-size: 12.5px; color: var(--doux); }
+.meta span { display: inline-flex; gap: 4px; align-items: center; }
+.meta svg { width: 14px; height: 14px; opacity: .8; }
+.bq { font-weight: 600; color: var(--encre); display: inline-flex; align-items: center; gap: 5px; }
+.bq i { width: 14px; height: 14px; border-radius: 50%; background: url(../img/pastille.png) center / cover; display: inline-block; }
+.btn { border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 500; font-size: 13.5px; background: var(--rose); color: #fff; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background .2s, transform .15s; }
+.btn:hover { background: #ec5c98; }
+.btn:active { transform: scale(.97); }
+.btn.clair { background: var(--encre); color: var(--nuit); }
+.btn.contour { background: none; border: 1px solid rgba(255,255,255,.3); color: var(--encre); }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.btn.large { width: 100%; padding: 13px 16px; font-size: 15px; }
+.etat { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--doux); white-space: nowrap; }
+.etat.inscrit { background: rgba(143,168,255,.16); color: #c4d0ff; }
+.etat.attente { background: rgba(242,195,91,.15); color: #f7d88f; }
+.etat.validee { background: rgba(79,209,165,.15); color: #94e8cb; }
+
+/* rewards */
+.rcarte { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: linear-gradient(160deg, var(--carte-2), var(--carte)); border: 1px solid var(--ligne); text-decoration: none; }
+.rcarte h3 { margin: 0; font-size: 15.5px; font-weight: 500; line-height: 1.3; }
+.rcarte .bas { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--doux); }
+.jauge { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+.jauge i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--rose), #c9a7ff, #9fd7ff); transition: width .8s cubic-bezier(.3,.7,.2,1); }
+.petit { font-size: 12px; color: var(--pale); }
+
+/* blocs de lien */
+.bloc-lien { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border-radius: 18px; border: 1px solid var(--ligne); text-decoration: none; margin-top: 14px; }
+.bloc-lien b { font-weight: 500; }
+.bloc-lien span { font-size: 13px; color: var(--rose-clair); white-space: nowrap; }
+
+/* fiche */
+.retour-fiche { display: inline-flex; align-items: center; gap: 6px; color: var(--doux); text-decoration: none; font-size: 13px; margin: 4px 0 14px; background: none; border: 0; padding: 0; }
+.fiche h1 { font-size: 23px; margin: 12px 0 16px; }
+.chiffres { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
+.chiffres div { padding: 10px 6px; border-radius: 14px; background: rgba(255,255,255,.05); text-align: center; }
+.chiffres b { display: block; font-size: 17px; font-weight: 500; }
+.chiffres span { font-size: 10.5px; color: var(--pale); line-height: 1.2; display: block; }
+.bloc { padding: 16px; border-radius: 18px; background: var(--carte); border: 1px solid var(--ligne); margin-bottom: 10px; }
+.bloc h3 { margin: 0 0 8px; font-size: 14px; font-weight: 500; color: var(--rose-clair); }
+.bloc p { margin: 0; color: var(--doux); font-size: 14px; }
+.bloc ol, .bloc ul { margin: 0; padding-left: 18px; color: var(--doux); font-size: 14px; }
+.bloc li + li { margin-top: 4px; }
+.valideurs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.valideur { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 5px; border-radius: 999px; background: rgba(255,255,255,.06); font-size: 13px; }
+.valideur i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #f07fae, #9fb3ff); color: var(--nuit); }
+.valideur i svg { width: 15px; height: 15px; }
+.coches { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+.coches li { margin: 0 !important; }
+.coche { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; width: 100%; text-align: left; padding: 10px; border-radius: 12px; border: 1px solid var(--ligne); background: rgba(255,255,255,.03); color: var(--doux); font-size: 14px; }
+.coche .case { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid rgba(255,255,255,.35); display: grid; place-items: center; transition: background .2s, border-color .2s; }
+.coche .case svg { width: 14px; height: 14px; opacity: 0; transform: scale(.5); transition: .2s; }
+.coche[aria-checked=true] { color: var(--encre); border-color: rgba(79,209,165,.35); }
+.coche[aria-checked=true] .case { background: #4fd1a5; border-color: #4fd1a5; color: var(--nuit); }
+.coche[aria-checked=true] .case svg { opacity: 1; transform: none; }
+.coche[disabled] { cursor: default; opacity: .7; }
+.ressources { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
+.ressources li { display: flex; align-items: center; gap: 8px; margin: 0 !important; }
+.ressources svg { width: 16px; height: 16px; color: var(--rose-clair); flex: none; }
+.cta { position: sticky; bottom: 82px; margin-top: 16px; padding: 12px; border-radius: 22px; background: rgba(36,42,64,.9); backdrop-filter: blur(12px); border: 1px solid var(--ligne); display: grid; gap: 8px; }
+.cta p { margin: 0; font-size: 13px; color: var(--doux); text-align: center; }
+.curseur { display: grid; gap: 6px; }
+.curseur input { width: 100%; accent-color: var(--rose); }
+.curseur div { display: flex; justify-content: space-between; font-size: 13px; color: var(--doux); }
+
+/* profil */
+.profil-tete { display: flex; align-items: center; gap: 14px; margin: 8px 0 18px; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; padding: 2px; background: conic-gradient(#ff8fc4, #9fd7ff, #c9a7ff, #8ff0d6, #ff8fc4); flex: none; }
+.avatar span { width: 100%; height: 100%; border-radius: 50%; background: var(--nuit-2); display: grid; place-items: center; font-size: 22px; font-weight: 500; }
+.profil-tete h1 { margin: 0; font-size: 22px; }
+.profil-tete p { margin: 2px 0 0; color: var(--doux); font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.stats div { padding: 12px 10px; border-radius: 16px; background: var(--carte); border: 1px solid var(--ligne); }
+.stats b { display: block; font-size: 20px; font-weight: 500; }
+.stats span { font-size: 11.5px; color: var(--pale); line-height: 1.25; display: block; }
+.themes { display: grid; gap: 8px; }
+.theme { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 13px; }
+.theme .jauge { grid-column: 1 / -1; height: 5px; }
+.theme .jauge i { background: var(--c); }
+.ligne-m { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--ligne); text-decoration: none; }
+.ligne-m:last-child { border-bottom: 0; }
+.ligne-m b { font-weight: 500; font-size: 14px; line-height: 1.3; }
+.ligne-m small { font-size: 12px; color: var(--pale); }
+.journal .v { font-weight: 500; }
+.journal .v.plus { color: #94e8cb; }
+.journal .v.moins { color: var(--rose-clair); }
+.vide-txt { color: var(--pale); font-size: 13px; margin: 4px 0; }
+
+/* étapes « comment ça marche » */
+.etapes { counter-reset: e; display: grid; gap: 10px; }
+.etape { counter-increment: e; display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border-radius: 18px; background: var(--carte); border: 1px solid var(--ligne); }
+.etape::before { content: counter(e); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; background: var(--encre); color: var(--nuit); }
+.etape b { font-weight: 500; display: block; margin-bottom: 2px; }
+.etape span { color: var(--doux); font-size: 13.5px; }
+
+/* manager */
+.valid-item { padding: 14px; border-radius: 18px; background: var(--carte); border: 1px solid var(--ligne); display: grid; gap: 10px; }
+.valid-item .qui { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--doux); }
+.valid-item .qui i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 600; background: linear-gradient(135deg, #9fd7ff, #c9a7ff); color: var(--nuit); }
+.valid-item h3 { margin: 0; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.valid-item .actions { display: flex; gap: 8px; }
+.valid-item .actions .btn { flex: 1; }
+.valid-item.part { animation: part .45s ease forwards; }
+@keyframes part { to { opacity: 0; transform: translateX(30px); height: 0; padding: 0; margin: 0; } }
+
+/* feuille de personnalisation (mobile) */
+.feuille { position: absolute; inset: 0; z-index: 40; background: rgba(10,12,24,.55); display: grid; align-items: end; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.feuille.ouverte { opacity: 1; pointer-events: auto; }
+.feuille > div { background: var(--nuit-2); border-radius: 26px 26px 0 0; padding: 20px 20px 34px; transform: translateY(30px); transition: transform .3s; border-top: 1px solid var(--ligne); max-height: 85%; overflow-y: auto; }
+.feuille.ouverte > div { transform: none; }
+.feuille h2 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
+.feuille p { margin: 0 0 16px; font-size: 13px; color: var(--doux); }
+
+.toast { position: absolute; left: 50%; bottom: 96px; translate: -50% 20px; z-index: 50; max-width: calc(100% - 40px); width: max-content; padding: 10px 16px; border-radius: 14px; background: var(--encre); color: var(--nuit); font-size: 13.5px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.35); opacity: 0; transition: opacity .25s, translate .25s; pointer-events: none; text-align: center; }
+.toast.vu { opacity: 1; translate: -50% 0; }
+.envol { position: absolute; z-index: 60; pointer-events: none; font-weight: 600; color: #94e8cb; animation: envol 1.2s ease-out forwards; }
+@keyframes envol { to { transform: translateY(-60px); opacity: 0; } }
+
+/* ---------- tailles d'écran ---------- */
+@media (max-width: 1180px) {
+  .scene { grid-template-columns: 1fr auto; }
+  .panneau.droite { display: none; }
+}
+@media (max-width: 760px) {
+  body { background: var(--nuit); }
+  .scene { display: block; padding: 0; }
+  .panneau { display: none; }
+  .telephone { width: 100%; height: 100dvh; border-radius: 0; padding: 0; background: none; box-shadow: none; }
+  .ecran { border-radius: 0; }
+  .encoche { display: none; }
+  .entete { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .onglets { bottom: calc(10px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <aside class="panneau gauche">
+    <a class="marque" href="../"><img src="../img/icon-192.png" alt=""><b>Sayance<sup>*</sup></b></a>
+    <h2>Démonstration</h2>
+    <p>Mettez le nom et le logo de l’entreprise pour voir l’application telle que ses équipes la verraient.</p>
+    <div class="perso" data-perso></div>
+    <p style="margin-top:26px"><a class="retour" href="../">Retour au site</a></p>
+  </aside>
+
+  <div class="telephone">
+    <div class="ecran">
+      <div class="encoche"></div>
+      <div class="app">
+        <header class="entete">
+          <a class="client" href="#/accueil" id="client"></a>
+          <a class="solde" href="#/profil" id="solde"></a>
+        </header>
+        <main class="vue" id="vue"></main>
+        <nav class="onglets" id="onglets"></nav>
+      </div>
+      <div class="feuille" id="feuille"><div>
+        <h2>Personnaliser la démo</h2>
+        <p>Le nom et le logo restent sur cet appareil.</p>
+        <div class="perso" data-perso></div>
+      </div></div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </div>
+
+  <aside class="panneau droite">
+    <h2>Ce que montre cet écran</h2>
+    <div class="levier" id="levier"></div>
+  </aside>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const M = window.MISSIONS, R = window.REWARDS, CAT = window.CATEGORIES, LEV = window.LEVIERS;
+  const parId = (l, id) => l.find(x => x.id === id);
+  const CLE = 'sayance-app-v1';
+
+  /* ---------- icônes ---------- */
+  const ico = {
+    accueil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    missions: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>',
+    rewards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7h14v-7M12 8v12M12 8S10.5 3.5 8 4.2C6 4.8 7 8 12 8zM12 8s1.5-4.5 4-3.8C18 4.8 17 8 12 8z"/></svg>',
+    profil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg>',
+    valider: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>',
+    horloge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    gens: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.3 3.6 5"/></svg>',
+    coche: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+    fleche: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'
+  };
+
+  /* ---------- état de la démo ---------- */
+  const auj = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+  const etatInitial = () => ({
+    role: 'collab', entreprise: '', logo: '', prenom: 'Camille', nom: 'Martin', poste: 'Cheffe de projet, direction des opérations',
+    solde: 510,
+    missions: {
+      'num-partage': { etat: 'validee', date: '12 oct.', faites: [1, 1, 1, 1] },
+      'savoir-relier': { etat: 'validee', date: '3 nov.', faites: [1, 1, 1, 1] },
+      'perf-simplif': { etat: 'inscrit', faites: [1, 1, 0, 0] }
+    },
+    rewards: { 'r-arbres': { mise: 40, date: '5 nov.' } },
+    pots: { 'r-mecenat': [120, 5], 'r-arbres': [60, 4], 'r-ecran': [1240, 9], 'r-atelier': [450, 3] },
+    journal: [
+      { d: '5 nov.', t: 'Contribution, 10 arbres plantés', v: -40 },
+      { d: '3 nov.', t: 'Mission validée, Je relie deux équipes', v: 250 },
+      { d: '12 oct.', t: 'Mission validée, Je partage mes compétences numériques', v: 300 }
+    ],
+    file: [
+      { id: 'q1', qui: 'Karim Diallo', mission: 'num-ambassadeur', date: 'hier' },
+      { id: 'q2', qui: 'Léa Bernard', mission: 'com-talents', date: 'il y a 3 jours' }
+    ]
+  });
+  let S;
+  try { S = JSON.parse(localStorage.getItem(CLE)) || etatInitial(); } catch (e) { S = etatInitial(); }
+  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} };
+
+  // paramètres d'adresse : ?entreprise=…&logo=…&prenom=…&reset
+  const q = new URLSearchParams(location.search);
+  if (q.has('reset')) S = etatInitial();
+  if (q.get('entreprise')) S.entreprise = q.get('entreprise');
+  if (q.get('logo')) S.logo = q.get('logo');
+  if (q.get('prenom')) S.prenom = q.get('prenom');
+  sauver();
+
+  const gagnees = () => Object.entries(S.missions).filter(([, m]) => m.etat === 'validee').reduce((s, [id]) => s + parId(M, id).briqs, 0);
+  const etatM = id => S.missions[id] || null;
+  const fmt = n => n.toLocaleString('fr-FR');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const initiales = s => s.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+  const entreprise = () => S.entreprise.trim() || 'Votre entreprise';
+
+  /* ---------- éléments communs ---------- */
+  const vue = document.getElementById('vue'), toastEl = document.getElementById('toast');
+  let filtreM = 'Toutes', filtreR = 'Tous';
+
+  function toast(t) {
+    toastEl.textContent = t; toastEl.classList.add('vu');
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove('vu'), 2600);
+  }
+  function envol(txt, el) {
+    const ecran = document.querySelector('.ecran'), r = (el || toastEl).getBoundingClientRect(), e = ecran.getBoundingClientRect();
+    const s = document.createElement('div'); s.className = 'envol'; s.textContent = txt;
+    s.style.left = (r.left - e.left + r.width / 2 - 20) + 'px'; s.style.top = (r.top - e.top) + 'px';
+    ecran.appendChild(s); setTimeout(() => s.remove(), 1300);
+  }
+
+  function entete() {
+    const logo = S.logo
+      ? `<span class="logo"><img src="${esc(S.logo)}" alt=""></span>`
+      : `<span class="logo vide">Votre logo</span>`;
+    document.getElementById('client').innerHTML = `${logo}<span class="nom${S.entreprise ? '' : ' vide'}">${esc(entreprise())}<small>avec Sayance</small></span>`;
+    const solde = document.getElementById('solde');
+    solde.innerHTML = S.role === 'manager' ? `<img src="../img/pastille.png" alt="">Vue manager` : `<img src="../img/pastille.png" alt="">${fmt(S.solde)} <small>briqs</small>`;
+    solde.setAttribute('href', S.role === 'manager' ? '#/manager' : '#/profil');
+  }
+
+  function onglets(route) {
+    const n = S.file.length + Object.values(S.missions).filter(m => m.etat === 'attente').length;
+    const liens = [
+      ['accueil', 'Accueil'], ['missions', 'Missions'], ['rewards', 'Rewards'],
+      S.role === 'manager' ? ['manager', 'Valider'] : ['profil', 'Profil']
+    ];
+    const groupe = { mission: 'missions', reward: 'rewards', comment: 'accueil' }[route] || route;
+    document.getElementById('onglets').innerHTML = liens.map(([r, t]) =>
+      `<a href="#/${r}" class="${groupe === r ? 'actif' : ''}">${ico[r === 'manager' ? 'valider' : r]}${t}${r === 'manager' && n ? `<span class="pastille-notif">${n}</span>` : ''}</a>`).join('');
+  }
+
+  function levier(route) {
+    const l = LEV[route] || LEV.accueil, el = document.getElementById('levier');
+    if (el.dataset.r === l[0]) return;
+    el.classList.add('change');
+    setTimeout(() => {
+      el.dataset.r = l[0];
+      el.innerHTML = `<img src="../img/icone-${l[0]}.png" alt=""><div><b>${l[1]}</b><span>${l[2]}</span></div>`;
+      el.classList.remove('change');
+    }, el.innerHTML ? 200 : 0);
+  }
+
+  /* ---------- fragments ---------- */
+  const tag = (c, txt) => `<span class="tag" style="--c:${CAT[c] || '#bdb8d0'}">${esc(txt || c)}</span>`;
+  const libelleEtat = { inscrit: 'En cours', attente: 'En attente de validation', validee: 'Validée' };
+
+  function carteMission(m) {
+    const e = etatM(m.id);
+    const action = e ? `<span class="etat ${e.etat}">${libelleEtat[e.etat]}</span>` : `<span class="btn" data-contribuer="${m.id}">Je contribue</span>`;
+    return `<a class="mcarte" href="#/mission/${m.id}">
+      <div class="tags">${m.cats.map(c => tag(c)).join('')}${m.tag ? tag(m.cats[0], m.tag) : ''}</div>
+      <h3>${esc(m.titre)}</h3>${m.resume ? `<p>${esc(m.resume)}</p>` : ''}
+      <div class="bas"><div class="meta"><span>${ico.horloge}${m.duree}</span><span class="bq"><i></i>${m.briqs} bq</span></div>${action}</div>
+    </a>`;
+  }
+
+  function carteReward(r) {
+    const mien = S.rewards[r.id], pot = S.pots[r.id];
+    let bas = `<span>${r.type}</span><span class="bq"><i></i>${fmt(r.briqs)} bq</span>`;
+    const jauge = r.type === 'Collective' && pot ? `<div class="jauge"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div><span class="petit">${fmt(pot[0])} / ${fmt(r.briqs)} briqs réunis par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}</span>` : '';
+    return `<a class="rcarte" href="#/reward/${r.id}">
+      <div>${tag(null, r.cat)}${mien ? ` <span class="etat validee">${r.type === 'Collective' ? 'Vous contribuez' : 'Obtenu'}</span>` : ''}</div>
+      <h3>${esc(r.titre)}</h3>${jauge}<div class="bas">${bas}</div></a>`;
+  }
+
+  function puces(liste, actif, attr) {
+    return `<div class="puces">${liste.map(c => `<button class="puce" ${attr}="${esc(c)}" aria-pressed="${c === actif}" ${CAT[c] ? `style="--c:${CAT[c]}"` : ''}>${c === 'Toutes' ? 'Toutes les missions' : c === 'Tous' ? 'Tous les types' : esc(c)}</button>`).join('')}</div>`;
+  }
+  const missionsFiltrees = () => filtreM === 'Toutes' ? M : M.filter(m => m.cats.includes(filtreM));
+  const rewardsFiltrees = () => filtreR === 'Tous' ? R : R.filter(r => r.type === filtreR);
+
+  function holoCarte() {
+    const enCours = Object.values(S.missions).filter(m => m.etat !== 'validee').length;
+    const validees = Object.values(S.missions).filter(m => m.etat === 'validee').length;
+    return `<a class="holo-carte" href="#/profil" data-holo>
+      <div class="haut"><span>Mes briqs</span><img src="../img/pastille.png" alt=""></div>
+      <div class="valeur" data-compteur>${fmt(S.solde)}<small>briqs</small></div>
+      <div class="def">l’unité de valeur de la participation</div>
+      <div class="pied"><span><b>${enCours}</b> mission${enCours > 1 ? 's' : ''} en cours</span><span><b>${validees}</b> validée${validees > 1 ? 's' : ''}</span><span><b>${fmt(gagnees())}</b> gagnées</span></div>
+    </a>`;
+  }
+
+  /* ---------- écrans ---------- */
+  const ecrans = {
+    accueil() {
+      if (S.role === 'manager') return ecrans.manager(true);
+      return `<p class="bonjour">Bonjour ${esc(S.prenom)}</p>
+        <h1>Je m’engage pour faire bouger mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
+        ${holoCarte()}
+        <h2 class="sect">Les missions proposées en ce moment <a href="#/missions">Tout voir</a></h2>
+        ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
+        <div class="carrousel">${missionsFiltrees().map(carteMission).join('')}</div>
+        <a class="bloc-lien" href="#/comment"><b>Comment ça marche ?</b><span>Comprendre</span></a>
+        <h2 class="sect">Les rewards proposées en ce moment <a href="#/rewards">Tout voir</a></h2>
+        ${puces(['Tous', 'Collective', 'Individuelle'], filtreR, 'data-fr')}
+        <div class="carrousel">${rewardsFiltrees().map(carteReward).join('')}</div>
+        <a class="bloc-lien" href="#/comment/rewards"><b>Comment sont définies les rewards ?</b><span>Explorer</span></a>`;
+    },
+
+    missions() {
+      return `<h1 style="margin-top:6px">Les missions de ${esc(entreprise())}</h1>
+        ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
+        <div class="liste">${missionsFiltrees().map(carteMission).join('') || '<p class="vide-txt">Aucune mission dans ce thème pour le moment.</p>'}</div>`;
+    },
+
+    mission(id) {
+      const m = parId(M, id); if (!m) return ecrans.missions();
+      const e = etatM(id), faites = e ? e.faites : [];
+      const nbFaites = faites.filter(Boolean).length, tout = nbFaites === m.actions.length;
+      let cta;
+      if (!e) cta = `<button class="btn large" data-contribuer="${m.id}">Je contribue</button><p>Vous rejoignez ${m.inscrits} collègue${m.inscrits > 1 ? 's' : ''} déjà inscrit${m.inscrits > 1 ? 's' : ''}</p>`;
+      else if (e.etat === 'inscrit') cta = `<button class="btn large" data-envoyer="${m.id}" ${tout ? '' : 'disabled'}>Envoyer pour validation</button><p>${tout ? 'Toutes les actions sont faites' : `${nbFaites} action${nbFaites > 1 ? 's' : ''} sur ${m.actions.length}, cochez-les au fur et à mesure`}</p>`;
+      else if (e.etat === 'attente') cta = `<p>Envoyée le ${e.envoi || auj()}. ${esc(m.valide[0])} va valider votre mission.</p><button class="btn contour large" data-role="manager">Passer en vue manager pour valider</button>`;
+      else cta = `<p>Mission validée le ${e.date}. Vous avez gagné <b>${m.briqs} briqs</b>.</p><a class="btn clair large" href="#/rewards">Utiliser mes briqs</a>`;
+
+      return `<div class="fiche"><button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
+        <div class="tags" style="display:flex;gap:6px;flex-wrap:wrap">${m.cats.map(c => tag(c)).join('')}${m.tag ? tag(m.cats[0], m.tag) : ''}</div>
+        <h1>${esc(m.titre)}</h1>
+        <div class="chiffres">
+          <div><b>${m.briqs}</b><span>briqs</span></div>
+          <div><b>${m.duree}</b><span>temps estimé</span></div>
+          <div><b>${m.inscrits + (e ? 1 : 0)}</b><span>personnes inscrites</span></div>
+          <div><b>${m.jours}</b><span>jours restants</span></div>
+        </div>
+        <div class="bloc"><h3>Qui valide la mission ?</h3><div class="valideurs">${m.valide.map(v => `<span class="valideur"><i>${ico.valider}</i>${esc(v)}</span>`).join('')}<button class="mini-btn" data-info="contacter">Contacter</button></div></div>
+        ${m.resume ? `<div class="bloc"><h3>La mission</h3><p>${esc(m.resume)}</p></div>` : ''}
+        <div class="bloc"><h3>Le contexte</h3><p>${esc(m.contexte)}</p></div>
+        <div class="bloc"><h3>Les objectifs</h3><ol>${m.objectifs.map(o => `<li>${esc(o)}</li>`).join('')}</ol></div>
+        <div class="bloc"><h3>Les actions à compléter pour obtenir les briqs</h3><ul class="coches">${m.actions.map((a, i) =>
+          `<li><button class="coche" role="checkbox" aria-checked="${!!faites[i]}" data-coche="${m.id}:${i}" ${e && e.etat === 'inscrit' ? '' : 'disabled'}><span class="case">${ico.coche}</span><span>${esc(a)}</span></button></li>`).join('')}</ul>
+          ${!e ? '<p class="petit" style="margin-top:10px">Inscrivez-vous pour cocher les actions.</p>' : ''}</div>
+        <div class="bloc"><h3>À savoir pour valider la mission</h3><p>${esc(m.savoir)}</p></div>
+        <div class="bloc"><h3>Les livrables</h3><p>${esc(m.livrables)}</p></div>
+        <div class="bloc"><h3>Quelques ressources</h3><ul class="ressources">${m.ressources.map(r => `<li>${ico.doc}${esc(r)}</li>`).join('')}</ul></div>
+        <div class="cta">${cta}</div></div>`;
+    },
+
+    rewards() {
+      return `<h1 style="margin-top:6px">Les rewards</h1>
+        ${puces(['Tous', 'Collective', 'Individuelle'], filtreR, 'data-fr')}
+        <div class="liste">${rewardsFiltrees().map(carteReward).join('')}</div>
+        <a class="bloc-lien" href="#/comment/rewards"><b>Comment sont définies les rewards ?</b><span>Explorer</span></a>`;
+    },
+
+    reward(id) {
+      const r = parId(R, id); if (!r) return ecrans.rewards();
+      const mien = S.rewards[id], pot = S.pots[id];
+      let cta;
+      if (r.type === 'Collective') {
+        const reste = Math.max(0, r.briqs - pot[0]), max = Math.min(S.solde, reste);
+        if (!reste) cta = `<p>La cagnotte est complète. L’entreprise déclenche le reward.</p>`;
+        else if (!max) cta = `<p>Il vous faut des briqs pour contribuer. Les missions en cours vous en rapportent.</p><a class="btn clair large" href="#/missions">Voir les missions</a>`;
+        else {
+          const v = Math.min(max, Math.max(10, Math.round(reste / 2 / 10) * 10));
+          cta = `<div class="curseur"><div><span>Ma contribution</span><b data-val>${v} briqs</b></div><input type="range" min="10" max="${max}" step="10" value="${v}" data-curseur></div>
+            <button class="btn large" data-contrib="${id}">Contribuer</button><p>Il manque ${fmt(reste)} briqs pour déclencher ce reward</p>`;
+        }
+      } else if (mien) cta = `<p>Reward obtenu le ${mien.date}. L’équipe RH vous contacte pour l’organiser.</p>`;
+      else if (S.solde >= r.briqs) cta = `<button class="btn large" data-obtenir="${id}">Obtenir ce reward</button><p>Il vous restera ${fmt(S.solde - r.briqs)} briqs</p>`;
+      else cta = `<button class="btn large" disabled>Obtenir ce reward</button><p>Il vous manque ${fmt(r.briqs - S.solde)} briqs</p>`;
+
+      return `<div class="fiche"><button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
+        <div>${tag(null, r.cat)} <span class="etat">${r.type}</span></div>
+        <h1>${esc(r.titre)}</h1>
+        <div class="bloc"><h3>Le reward</h3><p>${esc(r.desc)}</p></div>
+        ${r.type === 'Collective' ? `<div class="bloc"><h3>La cagnotte de l’équipe</h3>
+          <div class="jauge" style="margin:4px 0 8px"><i style="width:${Math.min(100, pot[0] / r.briqs * 100)}%"></i></div>
+          <p>${fmt(pot[0])} briqs sur ${fmt(r.briqs)}, réunis par ${pot[1]} collègue${pot[1] > 1 ? 's' : ''}${mien ? `, dont ${mien.mise} de votre part` : ''}.</p></div>` :
+          `<div class="bloc"><h3>Le prix</h3><p><span class="bq"><i></i>${fmt(r.briqs)} briqs</span>, sur un solde de ${fmt(S.solde)} briqs.</p></div>`}
+        <div class="cta">${cta}</div></div>`;
+    },
+
+    profil() {
+      const liste = Object.entries(S.missions).map(([id, e]) => [parId(M, id), e]);
+      const enCours = liste.filter(([, e]) => e.etat !== 'validee'), faites = liste.filter(([, e]) => e.etat === 'validee');
+      const parTheme = {};
+      faites.forEach(([m]) => m.cats.forEach(c => parTheme[c] = (parTheme[c] || 0) + m.briqs));
+      const maxT = Math.max(1, ...Object.values(parTheme));
+      const rw = Object.entries(S.rewards).map(([id, x]) => [parId(R, id), x]);
+      return `<div class="profil-tete"><div class="avatar"><span>${initiales(S.prenom + ' ' + S.nom)}</span></div>
+          <div><h1>${esc(S.prenom)} ${esc(S.nom)}</h1><p>${esc(S.poste)}<br>${esc(entreprise())}</p></div></div>
+        ${holoCarte()}
+        <div class="stats">
+          <div><b>${faites.length}</b><span>mission${faites.length > 1 ? 's' : ''} réalisée${faites.length > 1 ? 's' : ''}</span></div>
+          <div><b>${fmt(gagnees())}</b><span>briqs gagnées</span></div>
+          <div><b>${rw.length}</b><span>${rw.length > 1 ? 'rewards obtenus ou soutenus' : 'reward obtenu ou soutenu'}</span></div>
+        </div>
+        <h2 class="sect">Mes missions en cours</h2>
+        <div class="bloc" style="padding:4px 16px">${enCours.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="etat ${e.etat}">${e.etat === 'inscrit' ? `${e.faites.filter(Boolean).length}/${m.actions.length}` : 'En attente'}</span><small>${esc(m.cats[0])}, ${m.briqs} briqs à la clé</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
+        <h2 class="sect">Mes missions réalisées</h2>
+        <div class="bloc" style="padding:4px 16px">${faites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>Validée le ${e.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Vos missions validées apparaîtront ici.</p>'}</div>
+        <h2 class="sect">Mes thèmes d’engagement</h2>
+        <div class="bloc themes">${Object.entries(parTheme).sort((a, b) => b[1] - a[1]).map(([c, v]) => `<div class="theme" style="--c:${CAT[c]}"><span>${esc(c)}</span><span class="petit">${v} briqs</span><div class="jauge"><i style="width:${v / maxT * 100}%"></i></div></div>`).join('') || '<p class="vide-txt">Les thèmes se dessinent au fil des missions validées.</p>'}</div>
+        <h2 class="sect">Mes rewards</h2>
+        <div class="bloc" style="padding:4px 16px">${rw.map(([r, x]) => `<a class="ligne-m" href="#/reward/${r.id}"><b>${esc(r.titre)}</b><span class="petit">${r.type === 'Collective' ? `${x.mise} bq` : 'Obtenu'}</span><small>${r.type === 'Collective' ? 'Contribution à un reward collectif' : 'Reward individuel'}, le ${x.date}</small></a>`).join('') || '<p class="vide-txt" style="padding:10px 0">Aucun reward pour le moment.</p>'}</div>
+        <h2 class="sect">Historique de mes briqs</h2>
+        <div class="bloc journal" style="padding:4px 16px">${S.journal.map(j => `<div class="ligne-m"><b style="font-weight:400">${esc(j.t)}</b><span class="v ${j.v > 0 ? 'plus' : 'moins'}">${j.v > 0 ? '+' : '−'}${fmt(Math.abs(j.v))}</span><small>${j.d}</small></div>`).join('')}</div>
+        <a class="bloc-lien" href="#" data-feuille><b>Personnaliser la démo</b><span>Logo, nom, profil</span></a>`;
+    },
+
+    manager(depuisAccueil) {
+      const attente = Object.entries(S.missions).filter(([, e]) => e.etat === 'attente').map(([id, e]) => ({ id: 'moi:' + id, qui: `${S.prenom} ${S.nom}`, mission: id, date: e.envoi || auj() }));
+      const file = [...attente, ...S.file];
+      return `<p class="bonjour">Bonjour Claire</p>
+        <h1>${file.length ? `${file.length} mission${file.length > 1 ? 's' : ''} <span class="serif iris">à valider</span>` : 'Toutes les missions <span class="serif iris">sont validées</span>'}</h1>
+        <div class="liste" id="file">${file.map(f => { const m = parId(M, f.mission); return `<div class="valid-item" data-item="${f.id}">
+          <div class="qui"><i>${initiales(f.qui)}</i><span><b style="color:var(--encre);font-weight:500">${esc(f.qui)}</b>, envoyée ${/^\d/.test(f.date) ? 'le ' + f.date : f.date}</span></div>
+          <h3>${esc(m.titre)}</h3>
+          <div class="meta"><span>${m.actions.length} actions faites</span><span class="bq"><i></i>${m.briqs} bq</span></div>
+          <div class="actions"><button class="btn contour" data-complement="${f.id}">À compléter</button><button class="btn" data-valider="${f.id}">Valider</button></div></div>`; }).join('')}</div>
+        <h2 class="sect">Votre équipe ce trimestre</h2>
+        <div class="stats">
+          <div><b>18</b><span>collaborateurs actifs sur 24</span></div>
+          <div><b>${14 + attente.length}</b><span>missions validées</span></div>
+          <div><b>3 950</b><span>briqs distribuées</span></div>
+        </div>
+        <h2 class="sect">Les missions les plus suivies</h2>
+        <div class="liste">${[...M].sort((a, b) => b.inscrits - a.inscrits).slice(0, 3).map(carteMission).join('')}</div>
+        <p class="petit" style="margin-top:18px">Vue réservée aux managers et aux référents qui valident les missions.</p>`;
+    },
+
+    comment(ancre) {
+      return `<button class="retour-fiche" data-retour>${ico.fleche} Retour</button>
+        <h1>Comment ça marche ?</h1>
+        <div class="etapes">
+          <div class="etape"><div><b>Je choisis une mission</b><span>Chaque mission est reliée à un enjeu de l’entreprise, avec un temps estimé et un nombre de briqs.</span></div></div>
+          <div class="etape"><div><b>Je réalise les actions</b><span>Une liste courte et concrète guide chaque mission. Je coche les actions au fil de l’eau.</span></div></div>
+          <div class="etape"><div><b>Un référent valide</b><span>Le manager ou le référent métier indiqué sur la mission valide le travail réalisé.</span></div></div>
+          <div class="etape"><div><b>Je gagne des briqs</b><span>Je les utilise pour un reward individuel ou je les place dans un reward collectif avec mes collègues.</span></div></div>
+        </div>
+        <h2 class="sect">Les briqs</h2>
+        <div class="bloc"><p>Les briqs sont l’unité de valeur de la participation. Chaque mission validée en rapporte, selon le temps et l’expertise qu’elle demande. Elles s’accumulent au fil des missions et rendent visible l’engagement dans la durée.</p></div>
+        <h2 class="sect" id="ancre-rewards">Comment sont définies les rewards ?</h2>
+        <div class="bloc"><p>Les rewards sont choisis avec la direction et les représentants du personnel, à partir de ce que les équipes valorisent. Les rewards individuels reconnaissent un engagement personnel. Les rewards collectifs se financent à plusieurs, chaque collègue y place une partie de ses briqs et l’entreprise déclenche le reward quand la cagnotte est complète.</p></div>
+        <a class="bloc-lien" href="#/missions"><b>Voir les missions</b><span>Explorer</span></a>`;
+    }
+  };
+
+  /* ---------- routeur ---------- */
+  let route = 'accueil';
+  function rendre(garderScroll) {
+    const [r, arg] = (location.hash.replace(/^#\/?/, '') || 'accueil').split('/');
+    const precedente = route; route = ecrans[r] ? r : 'accueil';
+    if (route === 'profil' && S.role === 'manager') route = 'manager';
+    const y = vue.scrollTop;
+    vue.innerHTML = ecrans[route](arg);
+    entete(); onglets(route);
+    levier(route === 'accueil' && S.role === 'manager' ? 'manager' : (route === 'reward' && parId(R, arg)?.type === 'Collective' ? 'reward' : (route === 'reward' ? 'rewards' : route)));
+    if (garderScroll) { vue.querySelectorAll(':scope > *').forEach(n => n.style.animation = 'none'); vue.scrollTop = y; }
+    else if (route === 'comment' && arg === 'rewards') requestAnimationFrame(() => document.getElementById('ancre-rewards')?.scrollIntoView());
+    else vue.scrollTop = 0;
+    document.title = route === 'accueil' ? 'Sayance, l’application d’engagement' : `Sayance, ${{ missions: 'missions', mission: 'mission', rewards: 'rewards', reward: 'reward', profil: 'profil', manager: 'validation', comment: 'comment ça marche' }[route]}`;
+  }
+  window.addEventListener('hashchange', () => rendre());
+
+  /* ---------- actions ---------- */
+  function contribuer(id, el) {
+    if (S.missions[id]) return;
+    const m = parId(M, id);
+    S.missions[id] = { etat: 'inscrit', faites: m.actions.map(() => 0) };
+    sauver(); toast('Vous êtes inscrit à la mission');
+    if (route === 'mission') rendre(true); else location.hash = '#/mission/' + id;
+  }
+
+  function valider(itemId, el) {
+    const carte = el.closest('.valid-item');
+    let briqsTxt = '';
+    if (itemId.startsWith('moi:')) {
+      const id = itemId.slice(4), m = parId(M, id);
+      S.missions[id] = { ...S.missions[id], etat: 'validee', date: auj() };
+      S.solde += m.briqs;
+      S.journal.unshift({ d: auj(), t: 'Mission validée, ' + m.titre, v: m.briqs });
+      briqsTxt = `${S.prenom} gagne ${m.briqs} briqs`;
+    } else {
+      S.file = S.file.filter(f => f.id !== itemId);
+      briqsTxt = 'Mission validée';
+    }
+    sauver();
+    envol('✓', el); toast(briqsTxt);
+    carte.classList.add('part');
+    setTimeout(() => rendre(true), 450);
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-contribuer],[data-coche],[data-envoyer],[data-valider],[data-complement],[data-obtenir],[data-contrib],[data-fm],[data-fr],[data-retour],[data-role],[data-feuille],[data-info],[data-reset],[data-efface-logo],#feuille');
+    if (!t) return;
+    if (t.id === 'feuille') { if (e.target === t) t.classList.remove('ouverte'); return; }
+    const d = t.dataset;
+    if (d.contribuer) { e.preventDefault(); contribuer(d.contribuer, t); }
+    else if (d.coche) {
+      const [id, i] = d.coche.split(':'), s = S.missions[id];
+      if (!s || s.etat !== 'inscrit') return;
+      s.faites[i] = s.faites[i] ? 0 : 1; sauver(); rendre(true);
+    }
+    else if (d.envoyer) {
+      S.missions[d.envoyer].etat = 'attente'; S.missions[d.envoyer].envoi = auj(); sauver();
+      toast('Mission envoyée pour validation'); rendre(true);
+    }
+    else if (d.valider) valider(d.valider, t);
+    else if (d.complement) {
+      if (d.complement.startsWith('moi:')) { const id = d.complement.slice(4); S.missions[id].etat = 'inscrit'; }
+      else S.file = S.file.filter(f => f.id !== d.complement);
+      sauver(); toast('Demande de complément envoyée'); t.closest('.valid-item').classList.add('part'); setTimeout(() => rendre(true), 450);
+    }
+    else if (d.obtenir) {
+      const r = parId(R, d.obtenir); if (S.solde < r.briqs) return;
+      S.solde -= r.briqs; S.rewards[r.id] = { date: auj() };
+      S.journal.unshift({ d: auj(), t: 'Reward obtenu, ' + r.titre, v: -r.briqs });
+      sauver(); toast('Reward obtenu, bravo'); rendre(true); bump();
+    }
+    else if (d.contrib) {
+      const r = parId(R, d.contrib), v = +vue.querySelector('[data-curseur]').value;
+      S.solde -= v; S.pots[r.id][0] += v;
+      if (!S.rewards[r.id]) { S.pots[r.id][1] += 1; S.rewards[r.id] = { mise: 0, date: auj() }; }
+      S.rewards[r.id].mise += v; S.rewards[r.id].date = auj();
+      S.journal.unshift({ d: auj(), t: 'Contribution, ' + r.titre, v: -v });
+      sauver(); toast(S.pots[r.id][0] >= r.briqs ? 'Cagnotte complète, le reward est déclenché' : `${v} briqs ajoutées à la cagnotte`); rendre(true); bump();
+    }
+    else if (d.fm) { filtreM = d.fm; const sx = t.parentElement.scrollLeft; rendre(true); vue.querySelector('.puces').scrollLeft = sx; }
+    else if (d.fr) { filtreR = d.fr; const sx = t.parentElement.scrollLeft; rendre(true); vue.querySelectorAll('.puces')[route === 'accueil' ? 1 : 0].scrollLeft = sx; }
+    else if (d.retour !== undefined) { history.length > 1 ? history.back() : (location.hash = '#/accueil'); }
+    else if (d.role) { e.preventDefault(); S.role = d.role; sauver(); perso(); location.hash = S.role === 'manager' ? '#/manager' : '#/accueil'; rendre(); }
+    else if (d.feuille !== undefined) { e.preventDefault(); document.getElementById('feuille').classList.add('ouverte'); }
+    else if (d.info) toast('Dans l’application déployée, ce bouton ouvre la messagerie interne');
+    else if (d.reset !== undefined) { const ent = S.entreprise, logo = S.logo; S = etatInitial(); S.entreprise = ent; S.logo = logo; sauver(); perso(); location.hash = '#/accueil'; rendre(); toast('Démo remise à zéro'); }
+    else if (d.effaceLogo !== undefined) { S.logo = ''; sauver(); perso(); entete(); }
+  });
+
+  vue.addEventListener('input', e => {
+    if (e.target.matches('[data-curseur]')) vue.querySelector('[data-val]').textContent = e.target.value + ' briqs';
+  });
+
+  function bump() { const s = document.getElementById('solde'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+
+  // reflet de la carte des briqs
+  vue.addEventListener('pointermove', e => {
+    const c = e.target.closest('[data-holo]'); if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+
+  /* ---------- personnalisation ---------- */
+  function perso() {
+    document.querySelectorAll('[data-perso]').forEach(box => {
+      box.innerHTML = `
+        <label>Nom de l’entreprise<input type="text" data-champ="entreprise" value="${esc(S.entreprise)}" placeholder="Votre entreprise" autocomplete="off"></label>
+        <label>Logo<span class="fichier"><span class="vignette">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : 'Votre<br>logo'}</span>
+          <span class="mini-btn" role="button" tabindex="0" data-choisir>Choisir une image</span>${S.logo ? '<button class="lien-discret" data-efface-logo>Retirer</button>' : ''}
+          <input type="file" accept="image/*" hidden data-logo></span></label>
+        <label>Prénom du collaborateur<input type="text" data-champ="prenom" value="${esc(S.prenom)}" autocomplete="off"></label>
+        <label>Voir l’application en tant que<span class="roles"><button data-role="collab" aria-pressed="${S.role === 'collab'}">Collaborateur</button><button data-role="manager" aria-pressed="${S.role === 'manager'}">Manager</button></span></label>
+        <button class="lien-discret" data-reset>Remettre la démo à zéro</button>`;
+    });
+  }
+  document.addEventListener('input', e => {
+    const c = e.target.dataset.champ; if (!c) return;
+    S[c] = e.target.value; sauver(); entete();
+    document.querySelectorAll(`[data-champ="${c}"]`).forEach(i => { if (i !== e.target) i.value = e.target.value; });
+    clearTimeout(perso.t); perso.t = setTimeout(() => rendre(true), 350);
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-choisir]'); if (b) b.parentElement.querySelector('[data-logo]').click();
+  });
+  document.addEventListener('change', e => {
+    if (!e.target.matches('[data-logo]')) return;
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, 360 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      S.logo = c.toDataURL('image/png'); URL.revokeObjectURL(url); sauver(); perso(); entete(); rendre(true);
+    };
+    img.src = url;
+  });
+
+  perso(); rendre();
+})();
+</script>
+</body>
+</html>
