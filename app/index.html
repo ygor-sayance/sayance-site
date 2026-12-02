@@ -123,29 +123,37 @@ h1 .serif { font-size: 1.12em; font-style: italic; }
 h2.sect { font-size: 18px; font-weight: 500; margin: 28px 0 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decoration: none; white-space: nowrap; }
 
-/* carte holographique des briqs */
+/* carte de participation : même matière que la carte Mission n°1 du site */
+.carte-wrap { display: block; perspective: 1000px; text-decoration: none; }
 .holo-carte {
-  --mx: 30%; --my: 30%; position: relative; border-radius: 22px; padding: 18px 18px 16px; overflow: hidden; isolation: isolate;
-  background: linear-gradient(135deg, #2b2346, #1e2a48 55%, #2a1f3f); border: 1px solid rgba(255,255,255,.16); text-decoration: none; display: block;
-  transition: transform .3s ease;
+  --mx: 40%; --my: 35%; position: relative; display: block; border-radius: 20px; overflow: hidden; isolation: isolate;
+  background: #22263c url(../mission/carte_recto.jpg) center / cover;
+  box-shadow: 0 24px 48px -22px rgba(0,0,0,.75), 0 0 0 1px rgba(255,255,255,.16) inset;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out;
+  animation: reflet 2.4s cubic-bezier(.3,.6,.2,1) both;
 }
-.holo-carte::before {
-  content: ""; position: absolute; inset: -40%; z-index: -1; opacity: .55; mix-blend-mode: screen;
-  background:
-    radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.35), transparent 28%),
-    conic-gradient(from 200deg at var(--mx) var(--my), #ff8fc4, #9fd7ff, #c9a7ff, #ffe0f0, #8ff0d6, #ff8fc4);
-  filter: blur(26px) saturate(1.1);
+@keyframes reflet { 0% { --mx: 0%; --my: 20%; } 100% { --mx: 40%; --my: 35%; } }
+.holo-carte .holo, .holo-carte .eclat { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.holo-carte .holo {
+  background: repeating-linear-gradient(115deg, #ff8fc3 0%, #ffe08f 6%, #9cffd2 12%, #8fd3ff 18%, #c79bff 24%, #ff8fc3 30%);
+  background-size: 300% 300%; background-position: var(--mx) var(--my); mix-blend-mode: color-dodge; opacity: .22; filter: blur(1px);
 }
-.holo-carte::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .35;
-  background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0 6px, rgba(255,255,255,.06) 6px 7px);
-}
+.holo-carte .eclat { background: radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.35), transparent 45%); mix-blend-mode: soft-light; }
+.holo-carte .in { display: block; position: relative; z-index: 1; padding: 16px 18px 14px; }
 .holo-carte .haut { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: rgba(255,255,255,.85); }
-.holo-carte .haut img { width: 22px; height: 22px; border-radius: 50%; }
-.holo-carte .valeur { font-size: 46px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 10px 0 16px; }
-.holo-carte .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.18); }
-.holo-carte .duo b { display: block; font-size: 20px; font-weight: 500; line-height: 1.1; }
-.holo-carte .duo span { font-size: 12px; font-weight: 300; color: rgba(255,255,255,.82); }
+.holo-carte .pastille { position: relative; width: 20px; height: 20px; border-radius: 50%; overflow: hidden; }
+.holo-carte .pastille img { width: 100%; height: 100%; display: block; }
+.holo-carte .pastille::after {
+  content: ""; position: absolute; inset: 0; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.75) 48%, rgba(220,240,255,.35) 54%, transparent 70%);
+  background-size: 300% 100%; background-position: calc(100% - var(--mx)) 0;
+}
+.holo-carte .valeur { font-size: 40px; font-weight: 500; letter-spacing: -.02em; line-height: 1; margin: 10px 0 4px; }
+.holo-carte .valeur small { font-size: 17px; font-weight: 400; margin-left: 6px; letter-spacing: 0; }
+.holo-carte .depuis { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.78); }
+.holo-carte .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.16); }
+.holo-carte .trio b { display: block; font-size: 16px; font-weight: 500; line-height: 1.2; }
+.holo-carte .trio > span > span { display: block; font-size: 11.5px; font-weight: 300; color: rgba(255,255,255,.75); }
 .bloc.suite { margin-top: 10px; }
 .bloc .ligne-m:first-of-type { padding-top: 4px; }
 /* diagramme en échelle : contributions par type de projet */
@@ -384,7 +392,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   const auj = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const etatInitial = () => ({
     role: 'collab', entreprise: '', logo: '', prenom: 'Camille', nom: 'Martin', poste: 'Cheffe de projet, direction des opérations',
-    solde: 710,
+    solde: 710, depuis: '18 sept.',
     missions: {
       'env-rse': { etat: 'validee', date: '18 sept.', faites: [1, 1, 1, 1] },
       'num-partage': { etat: 'validee', date: '12 oct.', faites: [1, 1, 1, 1] },
@@ -518,11 +526,13 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
   function blocBriqs() {
     const inscrites = Object.entries(S.missions).filter(([, e]) => e.etat !== 'validee').map(([id, e]) => [parId(M, id), e]);
     const aGagner = inscrites.reduce((s, [m]) => s + m.briqs, 0), n = inscrites.length;
-    return `<a class="holo-carte" href="#/profil" data-holo>
-        <div class="haut"><span>Mon solde de briqs</span><img src="../img/pastille.png" alt=""></div>
-        <div class="valeur" data-compteur>${fmt(S.solde)}</div>
-        <div class="duo"><div><b>${n}</b><span>mission${n > 1 ? 's' : ''} en cours</span></div><div><b>+${fmt(aGagner)}</b><span>à remporter</span></div></div>
-      </a>
+    const attente = inscrites.filter(([, e]) => e.etat === 'attente').length, cours = n - attente;
+    return `<a class="carte-wrap" href="#/profil"><span class="holo-carte" data-holo><span class="holo"></span><span class="eclat"></span><span class="in">
+        <span class="haut"><span>Ma participation</span><span class="pastille"><img src="../img/pastille.png" alt=""></span></span>
+        <span class="valeur" style="display:block">${fmt(S.solde)}<small>briqs</small></span>
+        <span class="depuis">${fmt(gagnees())} briqs gagnées depuis le ${S.depuis || '18 sept.'}</span>
+        <span class="trio"><span><b>${cours}</b><span>en cours</span></span><span><b>${attente}</b><span>à valider</span></span><span><b>+${fmt(aGagner)}</b><span>à remporter</span></span></span>
+      </span></span></a>
       <div class="bloc suite"><h3>Mes missions en cours</h3>${inscrites.map(([m, e]) => `<a class="ligne-m" href="#/mission/${m.id}"><b>${esc(m.titre)}</b><span class="bq"><i></i>+${m.briqs}</span><small>${e.etat === 'attente' ? 'En attente de validation' : `${e.faites.filter(Boolean).length} action${e.faites.filter(Boolean).length > 1 ? 's' : ''} sur ${m.actions.length}`}</small></a>`).join('') || '<p class="vide-txt">Aucune mission en cours. <a href="#/missions">Choisir une mission</a></p>'}</div>
       <div class="bloc"><h3>Mes contributions par type de projet</h3>${echelle()}</div>`;
   }
@@ -532,7 +542,7 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     accueil() {
       if (S.role === 'manager') return ecrans.manager(true);
       return `<p class="bonjour">Bonjour ${esc(S.prenom)}</p>
-        <h1>Je m’engage pour faire bouger mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
+        <h1>Je m’engage sur les défis identifiés par mon entreprise… <span class="serif iris">et je gagne des rewards !</span></h1>
         ${blocBriqs()}
         <h2 class="sect">Les missions proposées en ce moment <a href="#/missions">Tout voir</a></h2>
         ${puces(['Toutes', ...Object.keys(CAT)], filtreM, 'data-fm')}
@@ -776,6 +786,11 @@ h2.sect a { font-size: 13px; font-weight: 400; color: var(--doux); text-decorati
     const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
     c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    c.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 8) + 'deg');
+    c.style.setProperty('--rx', ((.5 - (e.clientY - r.top) / r.height) * 6) + 'deg');
+  });
+  vue.addEventListener('pointerout', e => {
+    const c = e.target.closest('[data-holo]'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }
   });
 
   /* ---------- personnalisation ---------- */
